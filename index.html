@@ -438,6 +438,51 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 }
 
 </style>
+<style>
+/* ===== 口腔增长百科（内嵌样式，单文件可部署） ===== */
+.wiki-section { background: var(--bg-soft); }
+.wiki-toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 28px 0 16px; }
+.wiki-search { flex: 1 1 260px; position: relative; }
+.wiki-search input { width: 100%; height: 48px; padding: 0 16px 0 44px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--ink); font: 400 15px var(--font-sans); outline: none; }
+.wiki-search input:focus { border-color: var(--blue-500); box-shadow: 0 0 0 3px rgba(24, 97, 217, .12); }
+.wiki-search svg { position: absolute; left: 14px; top: 14px; width: 20px; height: 20px; color: var(--muted); }
+.wiki-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.wiki-filter { border: 1px solid var(--line); background: var(--white); color: var(--text); padding: 10px 14px; border-radius: 999px; font: 500 13px var(--font-sans); cursor: pointer; transition: var(--transition); }
+.wiki-filter:hover { border-color: var(--blue-500); color: var(--blue-600); }
+.wiki-filter.is-active { background: var(--blue-500); border-color: var(--blue-500); color: var(--white); }
+.wiki-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.wiki-updated { color: var(--gold-dark); font-weight: 500; }
+.wiki-list { display: grid; gap: 12px; }
+.wiki-item { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: var(--transition); }
+.wiki-item:hover { border-color: var(--blue-400); box-shadow: var(--shadow-sm); }
+.wiki-item[hidden] { display: none; }
+.wiki-q { display: flex; align-items: center; gap: 14px; padding: 20px 22px; cursor: pointer; list-style: none; }
+.wiki-q::-webkit-details-marker { display: none; }
+.wiki-q-tag { flex: none; font: 500 12px var(--font-sans); color: var(--blue-600); background: var(--blue-050); border: 1px solid var(--blue-100); padding: 4px 10px; border-radius: 4px; }
+.wiki-q-text { flex: 1; font: 500 16px/1.5 var(--font-sans); color: var(--ink); }
+.wiki-q-arrow { flex: none; width: 20px; height: 20px; color: var(--blue-500); transition: transform .2s; }
+.wiki-item[open] .wiki-q-arrow { transform: rotate(180deg); }
+.wiki-a { padding: 0 22px 22px; border-top: 1px solid var(--line); }
+.wiki-block { margin-top: 18px; }
+.wiki-block h4 { font: 500 13px var(--font-sans); color: var(--blue-600); margin: 0 0 8px; letter-spacing: .02em; }
+.wiki-block p, .wiki-block ol { margin: 0; color: var(--text); font: 400 14px/1.75 var(--font-sans); }
+.wiki-block ol { padding-left: 20px; }
+.wiki-block li + li { margin-top: 6px; }
+.wiki-example { background: var(--blue-050); border-left: 3px solid var(--blue-500); padding: 12px 14px; border-radius: 0 6px 6px 0; color: var(--ink); font: 400 14px/1.7 var(--font-sans); }
+.wiki-metric { display: inline-block; background: var(--gold-a20); color: var(--gold-dark); padding: 6px 12px; border-radius: 4px; font: 500 13px var(--font-sans); }
+.wiki-empty { display: none; text-align: center; padding: 36px 20px; color: var(--muted); background: var(--white); border: 1px dashed var(--line); border-radius: var(--radius); }
+.wiki-empty.is-show { display: block; }
+.wiki-entry { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--blue-600); font: 500 14px var(--font-sans); text-decoration: none; border-bottom: 1px solid var(--blue-100); padding-bottom: 3px; }
+.wiki-entry:hover { color: var(--blue-700); border-color: var(--blue-500); }
+@media (max-width: 760px) {
+  .wiki-q { padding: 16px; gap: 10px; }
+  .wiki-q-text { font-size: 15px; }
+  .wiki-a { padding: 0 16px 18px; }
+  .wiki-filters { width: 100%; }
+  .wiki-filter { padding: 8px 12px; font-size: 12px; }
+  .wiki-meta { flex-wrap: wrap; }
+}
+</style>
 </head>
 <body>
 
@@ -467,6 +512,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       <a href="about.html">关于宏枫</a>
       <a href="methodology.html">方法论</a>
       <a href="cases.html">客户案例</a>
+      <a href="#wiki">增长百科</a>
       <a href="contact.html">联系我们</a>
       <a href="contact.html" class="btn btn--dark nav-cta">预约咨询</a>
     </nav>
@@ -502,6 +548,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           <a href="methodology.html" class="btn btn--outline">了解我们的方法论</a>
         </div>
         <p class="hero-note">方法论已在口腔医疗、宠物医院、本地教培三大赛道完成验证</p>
+        <a href="#wiki" class="wiki-entry">已合作客户？直接查「口腔门诊业绩增长百科」→</a>
       </div>
       <div class="hero-aside">
         <div class="hero-quote">
@@ -632,6 +679,86 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   </div>
 </section>
 
+<!-- ===== 口腔门诊业绩增长百科（老客户自助答疑） ===== -->
+<section class="section wiki-section" id="wiki">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">老客户专区 · 持续更新</span>
+        <h2 class="section-title">口腔门诊业绩增长百科</h2>
+      </div>
+      <p class="section-lead">服务过的机构平时遇到的问题，我们都整理成了可直接照做的解决方案。按场景筛选或搜索关键词，随时查、随时用；有新问题，我们会持续补进来。</p>
+    </div>
+    <div class="wiki-toolbar">
+      <div class="wiki-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="wikiSearch" placeholder="搜问题，例如：阅读量、私信、加微、医生出镜…" aria-label="搜索百科问题">
+      </div>
+      <div class="wiki-filters" id="wikiFilters">
+        <button type="button" class="wiki-filter is-active" data-cat="all">全部</button>
+        <button type="button" class="wiki-filter" data-cat="曝光流量">曝光流量</button>
+        <button type="button" class="wiki-filter" data-cat="内容生产">内容生产</button>
+        <button type="button" class="wiki-filter" data-cat="账号矩阵">账号矩阵</button>
+        <button type="button" class="wiki-filter" data-cat="评论私信">评论私信</button>
+        <button type="button" class="wiki-filter" data-cat="到店转化">到店转化</button>
+      </div>
+    </div>
+    <div class="wiki-meta">
+      <span id="wikiCount">共 5 条解决方案</span>
+      <span class="wiki-updated">最近更新：2026-12-25</span>
+    </div>
+    <div class="wiki-list" id="wikiList">
+      <details class="wiki-item" data-cat="曝光流量">
+        <summary class="wiki-q"><span class="wiki-q-tag">曝光流量</span><span class="wiki-q-text">笔记发了几十篇，阅读量一直卡在几百，问题出在哪？</span><svg class="wiki-q-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="wiki-a">
+          <div class="wiki-block"><h4>常见误判</h4><p>以为"发得不够多"，于是继续加量。但数量只在选题和标题命中人群时才生效，没过筛选器的内容，发再多也只是自说自话。</p></div>
+          <div class="wiki-block"><h4>解决步骤</h4><ol><li>先核对标题里有没有客户真实会搜的词，例如"种植牙多少钱""隐形矫正疼不疼"，而不是机构自述式的宣传语。</li><li>用爆款六要素逐项对照封面、首句、利益点与信任证据，缺哪一项补哪一项。</li><li>每周复盘阅读量、收藏率与搜索来源占比，只保留高命中方向。</li><li>同主题做成系列连续发，不要今天种植牙、明天洗牙、后天团建地散打。</li></ol></div>
+          <div class="wiki-block"><h4>可照抄的标题结构</h4><div class="wiki-example">人群 + 具体痛点 + 数字或结果：例如「35 岁缺牙，种一颗到底要花多少钱？拆开给你看」</div></div>
+          <div class="wiki-block"><h4>看哪个指标</h4><span class="wiki-metric">收藏率与搜索来源占比，而不是单看点赞</span></div>
+        </div>
+      </details>
+      <details class="wiki-item" data-cat="内容生产">
+        <summary class="wiki-q"><span class="wiki-q-tag">内容生产</span><span class="wiki-q-text">医生不会写文案、不愿出镜，内容怎么稳定产出来？</span><svg class="wiki-q-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="wiki-a">
+          <div class="wiki-block"><h4>常见误判</h4><p>把"医生本人从选题写到剪辑"当成唯一方式，结果医生抵触、排产断更，账号很快荒掉。</p></div>
+          <div class="wiki-block"><h4>解决步骤</h4><ol><li>由内容中台先定选题、写好脚本骨架，把医生的工作量压到最低。</li><li>医生只做 3 分钟口述答疑或关键操作实拍，不必背台词、不必表演。</li><li>中台负责剪辑、配标题与排版，把专业内容转成客户看得懂的表达。</li><li>用"一题多拆"把一次拍摄拆成 3～5 篇，降低重复拍摄成本。</li></ol></div>
+          <div class="wiki-block"><h4>可照抄的拆解示例</h4><div class="wiki-example">一次种植咨询 → 拆成「过程实录」「常见误区」「价格构成」「术后护理」四篇</div></div>
+          <div class="wiki-block"><h4>看哪个指标</h4><span class="wiki-metric">单条素材产出篇数、每周排产完成率</span></div>
+        </div>
+      </details>
+      <details class="wiki-item" data-cat="账号矩阵">
+        <summary class="wiki-q"><span class="wiki-q-tag">账号矩阵</span><span class="wiki-q-text">到底该开几个账号？老板号、员工号、客户号怎么分工？</span><svg class="wiki-q-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="wiki-a">
+          <div class="wiki-block"><h4>常见误判</h4><p>要么只开一个机构官方号单打独斗，要么盲目铺几十个号却没人维护，两种都形不成信任合力。</p></div>
+          <div class="wiki-block"><h4>解决步骤</h4><ol><li>先按六角色定职责，再反推账号数量，而不是先注册再想发什么。</li><li>老板 IP 输出观点与权威判断，员工号呈现真实日常与专业细节，客户号讲第三方体验。</li><li>每个号定死更新频率和内容配比，避免互相重复或内部打架。</li><li>先跑通 3～5 个主力号，数据稳定后再扩规模。</li></ol></div>
+          <div class="wiki-block"><h4>可照抄的起步组合</h4><div class="wiki-example">起步 3 个号：老板 IP × 1 + 员工号 × 2；跑稳后加客户种草与内容中台</div></div>
+          <div class="wiki-block"><h4>看哪个指标</h4><span class="wiki-metric">各角色账号的互动率与私信量，而不是只比粉丝数</span></div>
+        </div>
+      </details>
+      <details class="wiki-item" data-cat="评论私信">
+        <summary class="wiki-q"><span class="wiki-q-tag">评论私信</span><span class="wiki-q-text">评论和私信不少，但一聊就断，加不上微信怎么办？</span><svg class="wiki-q-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="wiki-a">
+          <div class="wiki-block"><h4>常见误判</h4><p>上来就甩联系方式或硬推预约，既触发平台风控，也激起客户防备，一句话就把信任聊没了。</p></div>
+          <div class="wiki-block"><h4>解决步骤</h4><ol><li>公开评论只做专业答疑，不谈价格、不留联系方式，把评论当信任展示位。</li><li>私信先给一个具体、低成本的下一步，例如一份自查清单，而不是直接约到店。</li><li>按咨询场景建标准化话术库，正畸、种植、洗牙分开设首句与追问。</li><li>24 小时内完成首轮跟进，并记录来源笔记，方便复盘哪类内容带来的线索更准。</li></ol></div>
+          <div class="wiki-block"><h4>可照抄的私信首句</h4><div class="wiki-example">"先别急着定方案，我先把同类情况的 3 个判断点发你，你对照一下，再决定要不要来面诊。"</div></div>
+          <div class="wiki-block"><h4>看哪个指标</h4><span class="wiki-metric">私信 → 加微率、加微 → 到店率</span></div>
+        </div>
+      </details>
+      <details class="wiki-item" data-cat="到店转化">
+        <summary class="wiki-q"><span class="wiki-q-tag">到店转化</span><span class="wiki-q-text">加了微信却不来店，客户到底在犹豫什么？</span><svg class="wiki-q-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="wiki-a">
+          <div class="wiki-block"><h4>常见误判</h4><p>反复催"什么时候有空"，或一上来发整份价目表。客户卡的往往不是时间，而是"怕被坑、怕疼、怕花冤枉钱"。</p></div>
+          <div class="wiki-block"><h4>解决步骤</h4><ol><li>先分清卡点属于价格、信任还是决策犹豫，用一两个针对性问题问出来。</li><li>用真实案例、医生资质与过程说明补齐确定性，而不是用优惠硬推。</li><li>给一个低门槛的首次动作，例如初诊检查或方案对比，先让客户迈出第一步。</li><li>约好时间后提前一天确认，到店前发一次路线与注意事项，减少临时放鸽子。</li></ol></div>
+          <div class="wiki-block"><h4>可照抄的追问方式</h4><div class="wiki-example">别问"您什么时候方便"，改问"您更想先解决吃饭不舒服的问题，还是先了解不同修复方式的差别？"</div></div>
+          <div class="wiki-block"><h4>看哪个指标</h4><span class="wiki-metric">加微 → 到店转化率、到店前流失原因分布</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="wiki-empty" id="wikiEmpty">没有找到匹配的问题，换个关键词试试；也可以直接把问题发给我们，补进百科。</div>
+    <div style="margin-top:24px"><a href="contact.html" class="btn btn--outline">没找到答案？把问题发给我们 →</a></div>
+  </div>
+</section>
+
 <!-- ===== 创始人 ===== -->
 <section class="section">
   <div class="container founder">
@@ -669,7 +796,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       </a>
       <p>专注小红书矩阵运营，帮重信任、高客单的机构把专业实力转化为品牌信任与持续增长。</p>
     </div>
-    <div class="footer-col"><h4>快速导航</h4><a href="index.html">首页</a><a href="about.html">关于宏枫</a><a href="methodology.html">方法论</a><a href="cases.html">客户案例</a><a href="contact.html">联系我们</a></div>
+    <div class="footer-col"><h4>快速导航</h4><a href="index.html">首页</a><a href="about.html">关于宏枫</a><a href="methodology.html">方法论</a><a href="cases.html">客户案例</a><a href="#wiki">增长百科</a><a href="contact.html">联系我们</a></div>
     <div class="footer-col"><h4>服务领域</h4><a href="cases.html">口腔医疗</a><a href="cases.html">宠物医院</a><a href="cases.html">本地教培</a></div>
     <div class="footer-col">
       <h4>联系我们</h4><p>商务合作 · 预约咨询</p>
@@ -789,6 +916,40 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   }
 })();
 
+</script>
+<script>
+(function () {
+  var box = document.getElementById('wikiList');
+  if (!box) return;
+  var items = [].slice.call(box.querySelectorAll('.wiki-item'));
+  var input = document.getElementById('wikiSearch');
+  var filters = [].slice.call(document.querySelectorAll('#wikiFilters .wiki-filter'));
+  var count = document.getElementById('wikiCount');
+  var empty = document.getElementById('wikiEmpty');
+  var cat = 'all';
+  function apply() {
+    var q = (input.value || '').trim().toLowerCase();
+    var n = 0;
+    items.forEach(function (it) {
+      var matchCat = cat === 'all' || it.getAttribute('data-cat') === cat;
+      var matchQ = !q || it.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = matchCat && matchQ;
+      it.hidden = !show;
+      if (show) n++;
+    });
+    count.textContent = '共 ' + n + ' 条解决方案';
+    empty.classList.toggle('is-show', n === 0);
+  }
+  input.addEventListener('input', apply);
+  filters.forEach(function (b) {
+    b.addEventListener('click', function () {
+      filters.forEach(function (x) { x.classList.remove('is-active'); });
+      b.classList.add('is-active');
+      cat = b.getAttribute('data-cat');
+      apply();
+    });
+  });
+})();
 </script>
 </body>
 </html>
