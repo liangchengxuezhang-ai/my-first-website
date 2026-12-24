@@ -437,13 +437,31 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   html { scroll-behavior: auto; }
 }
 
+/* ---------- 悬浮快捷导航 ---------- */
+.quick-nav { position: fixed; right: 22px; bottom: 26px; z-index: 900; display: flex; flex-direction: column; gap: 10px; }
+.quick-nav a { display: inline-flex; align-items: center; justify-content: flex-end; gap: 9px; min-width: 132px; padding: 12px 16px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 6px 22px rgba(13,63,158,.16); color: var(--ink); font: 600 13px/1 var(--font-sans); text-decoration: none; transition: var(--transition); }
+.quick-nav a svg { width: 17px; height: 17px; flex: none; color: var(--blue-500); }
+.quick-nav a:hover { border-color: var(--blue-500); color: var(--blue-600); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(13,63,158,.2); }
+.quick-nav a.qnav-primary { background: var(--blue-500); border-color: var(--blue-500); color: var(--white); }
+.quick-nav a.qnav-primary svg { color: var(--white); }
+.quick-nav a.qnav-primary:hover { background: var(--blue-600); border-color: var(--blue-600); color: var(--white); }
+@media (max-width: 760px) {
+  .quick-nav { left: 0; right: 0; bottom: 0; flex-direction: row; gap: 0; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -4px 20px rgba(13,63,158,.1); padding-bottom: env(safe-area-inset-bottom); }
+  .quick-nav a { flex: 1; min-width: 0; justify-content: center; border: 0; border-radius: 0; box-shadow: none; padding: 13px 6px; font-size: 13px; background: transparent; }
+  .quick-nav a + a { border-left: 1px solid var(--line); }
+  .quick-nav a:hover { transform: none; box-shadow: none; }
+  .quick-nav a.qnav-primary { background: var(--blue-050); color: var(--blue-600); }
+  .quick-nav a.qnav-primary svg { color: var(--blue-600); }
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+}
+
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="container topbar-inner">
-    <span class="topbar-slogan">小红书矩阵运营 · 实战咨询 · 方法论已在口腔、宠物、教培验证</span>
+    <span class="topbar-slogan">专注口腔医疗机构 · 小红书矩阵运营实战咨询</span>
     <span class="topbar-contact"><span>商务合作 <b>liangchengxuezhang@gmail.com</b></span><a href="contact.html">免费咨询诊断 →</a></span>
   </div>
 </div>
@@ -476,7 +494,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     <div><span class="eyebrow">我们是谁</span><h2 class="section-title">把一件事，<br>做到足够深</h2></div>
     <div>
       <p style="font-size:17px;line-height:2;color:var(--text)">宏枫咨询是一家专注于小红书矩阵运营的实战咨询机构。我们服务的对象，是那些"重信任、高客单、需要私域承接"的本地服务型机构——他们往往拥有过硬的专业实力，却苦于无法在线上把这份实力转化为客户的选择。</p>
-      <p style="font-size:17px;line-height:2;color:var(--text);margin-top:20px">从口腔医疗赛道起步，在服务超过 100 家机构的过程中，我们逐步沉淀出一套完整的小红书矩阵运营方法论。随后，我们将同一框架切入宠物医院、本地教培等赛道并拿到结果，验证了这套体系的可复制性。</p>
+      <p style="font-size:17px;line-height:2;color:var(--text);margin-top:20px">自成立起专注口腔医疗赛道，在服务超过 100 家口腔医疗机构的过程中，逐步沉淀出一套完整的小红书矩阵运营方法论，并持续在真实交付中迭代打磨。</p>
       <p style="font-size:17px;line-height:2;color:var(--text);margin-top:20px">我们相信，好的咨询不是给出漂亮的方案，而是陪着机构把方法真正落地、跑出结果。</p>
     </div>
   </div>
@@ -486,7 +504,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   <div class="container">
     <div class="metrics">
       <div class="metric reveal"><span class="m-num" data-count="100" data-unit="+">0</span><span class="m-label">口腔医疗机构服务经验</span></div>
-      <div class="metric reveal"><span class="m-num" data-count="3" data-unit=" 大">0</span><span class="m-label">已验证行业赛道</span></div>
+      <div class="metric reveal"><span class="m-num" data-count="1" data-unit=" 个">0</span><span class="m-label">专注口腔医疗赛道</span></div>
       <div class="metric reveal"><span class="m-num" data-count="6" data-unit=" 角色">0</span><span class="m-label">矩阵协同模型</span></div>
       <div class="metric reveal"><span class="m-num" data-count="1" data-unit=" 套">0</span><span class="m-label">可复制运营体系</span></div>
     </div>
@@ -495,12 +513,11 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
 <section class="section">
   <div class="container split">
-    <div><span class="eyebrow">发展历程</span><h2 class="section-title">一步一个结果，<br>走出来的路</h2><p class="section-lead">从单一赛道到跨行业复用，宏枫的每一步都踩在真实的交付结果上。</p></div>
+    <div><span class="eyebrow">发展历程</span><h2 class="section-title">一步一个结果，<br>走出来的路</h2><p class="section-lead">始终扎根口腔医疗，宏枫的每一步都踩在真实的交付结果上。</p></div>
     <div class="timeline">
       <div class="timeline-item reveal"><div class="timeline-year">起点 · 口腔医疗</div><h3>在实战中沉淀方法论</h3><p>深耕口腔医疗赛道，服务超 100 家机构，在大量真实交付中打磨出矩阵运营的完整框架。</p></div>
-      <div class="timeline-item reveal"><div class="timeline-year">验证 · 跨行业复用</div><h3>同一框架切入宠物医院</h3><p>将成熟方法论复用于宠物医院赛道，快速建立品牌信任并获得线索，验证体系的可迁移性。</p></div>
-      <div class="timeline-item reveal"><div class="timeline-year">拓展 · 本地教培</div><h3>切入教培赛道</h3><p>将方法论复用于本地教培机构，帮助其建立线上品牌信任、获得稳定线索，进一步验证体系的通用性。</p></div>
-      <div class="timeline-item reveal"><div class="timeline-year">现在 · 持续交付</div><h3>让更多专业机构被信任</h3><p>聚焦重信任、高客单的本地服务行业，用同一套体系帮助更多机构实现可持续增长。</p></div>
+
+      <div class="timeline-item reveal"><div class="timeline-year">现在 · 深耕口腔</div><h3>把口腔赛道做深做透</h3><p>专注口腔医疗机构的小红书矩阵运营，持续打磨内容、矩阵与承接的每一个环节，帮助机构实现可持续增长。</p></div>
     </div>
   </div>
 </section>
@@ -511,7 +528,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     <div class="grid-2">
       <div class="value-item"><span class="v-num">01</span><div><h3 style="color:#fff">结果导向</h3><p>不看漂亮的方案，只看真实跑出来的结果。方法论的价值，最终由客户的增长来定义。</p></div></div>
       <div class="value-item"><span class="v-num">02</span><div><h3 style="color:#fff">可复制，不玄学</h3><p>把经验拆解成可教、可控、可复盘的体系，让增长有章可循，而不是靠灵感和运气。</p></div></div>
-      <div class="value-item"><span class="v-num">03</span><div><h3 style="color:#fff">深耕，而非广撒</h3><p>专注重信任行业，把一类问题研究透，用深度换取真正的专业壁垒。</p></div></div>
+      <div class="value-item"><span class="v-num">03</span><div><h3 style="color:#fff">深耕，而非广撒</h3><p>只做口腔医疗机构，把这一类的患者决策、内容表达与承接动作研究透，用深度换取真正的专业壁垒。</p></div></div>
       <div class="value-item"><span class="v-num">04</span><div><h3 style="color:#fff">陪跑落地</h3><p>从策略到执行全程参与，陪机构把方法真正落到日常运营里，跑出看得见的变化。</p></div></div>
     </div>
   </div>
@@ -533,12 +550,18 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       <p>专注小红书矩阵运营，帮重信任、高客单的机构把专业实力转化为品牌信任与持续增长。</p>
     </div>
     <div class="footer-col"><h4>快速导航</h4><a href="index.html">首页</a><a href="about.html">关于宏枫</a><a href="methodology.html">方法论</a><a href="cases.html">客户案例</a><a href="contact.html">联系我们</a></div>
-    <div class="footer-col"><h4>服务领域</h4><a href="cases.html">口腔医疗</a><a href="cases.html">宠物医院</a><a href="cases.html">本地教培</a></div>
+    <div class="footer-col"><h4>服务领域</h4><a href="cases.html">口腔医疗</a></div>
     <div class="footer-col"><h4>联系我们</h4><p>商务合作 · 预约咨询</p><p style="color:var(--gold-light)">liangchengxuezhang@gmail.com</p><p>地址：广州市</p><a href="https://weibo.com/u/6233406389" target="_blank" rel="noopener noreferrer" class="footer-social"><svg class="weibo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12s3.4-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.4 5.5-9.5 5.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg><span>亮程学长微博</span></a></div>
   </div>
   <div class="container footer-bottom"><span>© 2026 宏枫咨询 版权所有</span><span>小红书矩阵运营 · 让专业被信任</span></div>
 </footer>
 
+<!-- ===== 悬浮快捷导航 ===== -->
+<nav class="quick-nav" aria-label="快捷导航">
+  <a href="index.html#wiki" class="qnav-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>增长百科</span></a>
+  <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>预约咨询</span></a>
+  <a href="#" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>回到顶部</span></a>
+</nav>
 <script>
 /* ============================================================
    宏枫咨询 · 公共交互
