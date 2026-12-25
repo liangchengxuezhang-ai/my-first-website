@@ -812,6 +812,64 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   .geo-def { font-size:14px; padding:12px 14px; }
 }
 </style>
+<style>
+/* ---------- Article 3-column layout (TOC + content + contact card) ---------- */
+.article-layout {
+  width: min(var(--container), calc(100% - 48px));
+  margin: 0 auto;
+  padding: 26px 0 40px;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 272px;
+  gap: 22px;
+  align-items: start;
+}
+.article-wrap { max-width: none; margin: 0; }
+.article-top { padding: 0 0 22px; }
+.article-toc, .article-side { position: sticky; top: 92px; }
+.toc-box { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+.toc-box summary { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--blue-600); color: #fff; font: 700 14px var(--font-sans); cursor: pointer; list-style: none; }
+.toc-box summary::-webkit-details-marker { display: none; }
+.toc-box summary::after { content: "\2212"; font-size: 16px; opacity: .9; }
+.toc-box:not([open]) summary::after { content: "+"; font-size: 17px; }
+.toc-list { list-style: none; margin: 0; padding: 8px 0; }
+.toc-list li a { display: block; padding: 9px 12px 9px 10px; font-size: 13px; line-height: 1.5; color: var(--text); border-left: 3px solid transparent; transition: var(--transition); }
+.toc-list li a:hover, .toc-list li a.is-active { color: var(--blue-600); background: var(--blue-050); border-left-color: var(--gold); font-weight: 700; }
+.toc-list .toc-no { display: inline-block; width: 20px; color: var(--gold-dark); font-weight: 800; font-size: 12px; }
+.toc-foot { border-top: 1px solid var(--line); padding: 10px 14px; font-size: 12px; color: var(--muted); background: var(--bg-soft); line-height: 1.6; }
+.toc-foot a { color: var(--blue-600); font-weight: 700; }
+
+.side-card { background: linear-gradient(160deg, var(--blue-700), #0a2f78); border-radius: 10px; padding: 18px 16px 16px; color: #fff; box-shadow: var(--shadow-md); overflow: hidden; }
+.side-head { display: flex; align-items: center; gap: 11px; }
+.side-avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: 50% 26%; border: 2px solid var(--gold); background: #fff; flex: none; }
+.side-name { font-size: 17px; font-weight: 800; line-height: 1.3; color: #fff; }
+.side-role { font-size: 12px; color: #cfe0ff; margin-top: 3px; }
+.side-intro { margin: 14px 0 0; font-size: 12.5px; line-height: 1.75; color: #e6efff; }
+.side-list { margin: 12px 0 0; display: grid; gap: 8px; }
+.side-list li { display: grid; grid-template-columns: 16px 1fr; gap: 7px; font-size: 12px; line-height: 1.6; color: #fff; }
+.side-list li::before { content: "\2713"; color: var(--gold-light); font-weight: 900; }
+.side-qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.side-qr { background: #fff; border-radius: 6px; padding: 7px 6px 8px; text-align: center; color: var(--ink); }
+.side-qr img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.qr-label { margin-top: 5px; font-size: 10.5px; line-height: 1.35; }
+.qr-label b { display: block; color: var(--blue-700); font-size: 11px; }
+.qr-label span { color: var(--muted); }
+.side-cta { display: block; margin-top: 12px; text-align: center; background: var(--gold); color: #2a1c00; font-weight: 800; font-size: 13px; padding: 10px; border-radius: 6px; transition: var(--transition); }
+.side-cta:hover { background: var(--gold-light); }
+.side-note { margin-top: 9px; font-size: 11px; color: #cfe0ff; text-align: center; line-height: 1.5; }
+
+@media (max-width: 1180px) {
+  .article-layout { grid-template-columns: 168px minmax(0, 1fr) 246px; gap: 16px; }
+}
+@media (max-width: 1024px) {
+  .article-layout { display: flex; flex-direction: column; width: min(760px, calc(100% - 36px)); padding-top: 18px; }
+  .article-wrap { padding: 0; }
+  .article-toc, .article-side { position: static; width: 100%; }
+  .article-toc { order: 1; }
+  .article-wrap { order: 2; }
+  .article-side { order: 3; }
+  .side-card { max-width: 420px; margin: 34px auto 0; }
+}
+</style>
 </head>
 <body>
 <!-- ===== 顶部信息条 ===== -->
@@ -857,6 +915,22 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   </div>
 </header>
 
+<div class="article-layout">
+<aside class="article-toc" aria-label="快速导航">
+  <details class="toc-box" open>
+    <summary>快速导航</summary>
+    <ol class="toc-list">
+      <li><a href="#sec-01"><span class="toc-no">01</span>为什么会出现这个问题</a></li>
+      <li><a href="#sec-02"><span class="toc-no">02</span>常见误判</a></li>
+      <li><a href="#sec-03"><span class="toc-no">03</span>执行步骤</a></li>
+      <li><a href="#sec-04"><span class="toc-no">04</span>可直接套用的模板</a></li>
+      <li><a href="#sec-05"><span class="toc-no">05</span>落地执行清单</a></li>
+      <li><a href="#sec-06"><span class="toc-no">06</span>看哪个指标、怎么复盘</a></li>
+      <li><a href="#sec-07"><span class="toc-no">07</span>相关阅读</a></li>
+    </ol>
+    <div class="toc-foot">看完整体系：<a href="wiki.html">返回增长百科 →</a></div>
+  </details>
+</aside>
 <section class="article-wrap">
   <div class="article-top">
     <div class="article-breadcrumb"><a href="index.html">首页</a><span>/</span><a href="wiki.html">增长百科</a><span>/</span>账号矩阵</div>
@@ -869,13 +943,13 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
   <article class="article-body">
     <section class="article-sec">
-      <h2><span class="sec-no">01</span>为什么会出现这个问题</h2>
+      <h2 id="sec-01"><span class="sec-no">01</span>为什么会出现这个问题</h2>
         <p>矩阵启动最常见的失败，不是账号不够多，而是所有工作同时启动：账号注册了没定位，素材拍了不少没脚本，内容发出了没人承接，两周后只剩一堆重复日常。</p>
         <p>14 天启动法的价值，是把复杂项目拆成有先后关系的依赖链：先确定人群与定位，再配置账号和素材，最后才进入稳定发布与数据复盘。</p>
     </section>
 
     <section class="article-sec">
-      <h2><span class="sec-no">02</span>常见误判</h2>
+      <h2 id="sec-02"><span class="sec-no">02</span>常见误判</h2>
       <div class="article-misjudge">
         <span class="mj-label">最容易走错的一步</span>
         <p>第一天就把所有账号注册完，第二天开始随意拍，第三天边拍边发，两周后才发现账号定位、内容分工和承接话术都没统一。</p>
@@ -884,7 +958,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     </section>
 
     <section class="article-sec">
-      <h2><span class="sec-no">03</span>执行步骤</h2>
+      <h2 id="sec-03"><span class="sec-no">03</span>执行步骤</h2>
       <div class="step-list">
         <div class="step-card"><div class="step-num">1</div><div class="step-main"><h3>第 1—2 天：完成周边与竞对调研。</h3><p>至少摸清 3 公里内目标人群、主要同行、线上内容缺口和门店基础信息，产出一页调研结论，不急着注册账号。</p></div></div>
         <div class="step-card"><div class="step-num">2</div><div class="step-main"><h3>第 3—4 天：确定矩阵角色与账号档案。</h3><p>明确老板号、医生号、员工号各自讲什么，填写账号名称、平台、使用人、更新频率、内容边界和合规责任人。</p></div></div>
@@ -895,7 +969,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     </section>
 
     <section class="article-sec">
-      <h2><span class="sec-no">04</span>可直接套用的模板</h2>
+      <h2 id="sec-04"><span class="sec-no">04</span>可直接套用的模板</h2>
       <div class="article-example">
         <div class="ex-text">14 天验收表：D2 调研结论 / D4 账号档案 / D7 脚本库与样片 / D10 试发布数据 / D14 下一周排产表与问题清单</div>
         <div class="ex-why">每天只看一个交付物，项目负责人能快速判断进度；任何一天没完成，都能定位是调研、账号、素材还是发布环节卡住。</div>
@@ -903,7 +977,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     </section>
 
     <section class="article-sec">
-      <h2><span class="sec-no">05</span>落地执行清单</h2>
+      <h2 id="sec-05"><span class="sec-no">05</span>落地执行清单</h2>
       <div class="article-check">
         <ul>
         <li>启动前已有一页调研结论和目标人群定义</li>
@@ -916,7 +990,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     </section>
 
     <section class="article-sec">
-      <h2><span class="sec-no">06</span>看哪个指标、怎么复盘</h2>
+      <h2 id="sec-06"><span class="sec-no">06</span>看哪个指标、怎么复盘</h2>
       <div class="article-metric-box">
         <span class="m-key">核心指标：14 天里程碑完成率、试发布内容合格率、首个有效私信出现时间</span>
         <p>不要用「14 天涨多少粉」作为启动期唯一标准。启动期更重要的，是流程是否跑通、内容是否合格、承接是否顺畅。</p>
@@ -929,7 +1003,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       <a class="geo-topic-link" href="wiki-matrix.html">属于「小红书矩阵」专题，查看同组全部解法 →</a>
     </section>
     <section class="article-sec">
-      <h2><span class="sec-no">07</span>相关阅读</h2>
+      <h2 id="sec-07"><span class="sec-no">07</span>相关阅读</h2>
       <div class="related-grid">
         <a href="wiki-18-account-inventory.html" class="related-card"><span class="r-cat">账号矩阵</span><h3>账号档案</h3></a>
         <a href="wiki-19-script-template.html" class="related-card"><span class="r-cat">账号矩阵</span><h3>脚本模板</h3></a>
@@ -943,6 +1017,39 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     </nav>
   </article>
 </section>
+
+<aside class="article-side" aria-label="联系亮程学长">
+  <div class="side-card">
+    <div class="side-head">
+      <img class="side-avatar" src="media/hongfeng-founder-portrait.png" alt="亮程学长个人形象照" width="320" height="320" loading="lazy" decoding="async">
+      <div>
+        <div class="side-name">亮程学长</div>
+        <div class="side-role">宏枫咨询 · 创始人</div>
+      </div>
+    </div>
+    <p class="side-intro">专注口腔医疗机构小红书矩阵运营，把「曝光—私信—到店」拆成可落地的步骤与排产表。</p>
+    <ul class="side-list">
+      <li>小红书矩阵搭建与角色分工</li>
+      <li>内容选题、脚本与素材标准化</li>
+      <li>评论私信承接与到店转化</li>
+      <li>每周数据复盘与排产陪跑</li>
+    </ul>
+    <div class="side-qr-grid">
+      <a class="side-qr" href="media/hongfeng-wechat-official-qr.png" target="_blank" rel="noopener" title="点击放大亮程学长公众号二维码">
+        <img src="media/hongfeng-wechat-official-qr.png" alt="亮程学长微信公众号二维码" width="320" height="320" loading="lazy" decoding="async">
+        <div class="qr-label"><b>亮程学长公众号</b><span>看更多实战拆解</span></div>
+      </a>
+      <a class="side-qr" href="media/hongfeng-wechat-personal-qr.png" target="_blank" rel="noopener" title="点击放大亮程学长个人微信二维码">
+        <img src="media/hongfeng-wechat-personal-qr.png" alt="亮程学长个人微信二维码" width="320" height="320" loading="lazy" decoding="async">
+        <div class="qr-label"><b>扫码加微信</b><span>亮程学长 · 广州</span></div>
+      </a>
+    </div>
+    <a class="side-cta" href="contact.html">预约咨询 →</a>
+    <div class="side-note">点击二维码可放大保存 · 扫码备注「口腔增长」</div>
+  </div>
+</aside>
+
+</div>
 
 <section class="cta">
   <div class="container">
@@ -1122,5 +1229,25 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   });
 })();
 </script>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc-list a'));
+  if (!links.length) return;
+  var box = document.querySelector('.toc-box');
+  if (window.innerWidth <= 1024 && box) box.removeAttribute('open');
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function sync() {
+    var y = window.scrollY + 140, cur = -1;
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i] && secs[i].getBoundingClientRect().top + window.scrollY <= y) cur = i;
+    }
+    links.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); });
+  }
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+})();
+</script>
+
 </body>
 </html>
