@@ -102,9 +102,9 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 .nav-links a { font-size: 15px; color: var(--ink); font-weight: 600; transition: color var(--transition); }
 .nav-links a:hover, .nav-links a.active { color: var(--blue-500); }
 .nav-cta { flex-shrink: 0; padding: 11px 22px; font-size: 14px; }
-.nav-links a.btn--dark,
-.nav-links a.btn--dark:hover,
-.nav-links a.btn--dark.active { color: var(--white) !important; }
+.nav-links a.btn--gold,
+.nav-links a.btn--gold:hover,
+.nav-links a.btn--gold.active { color: #2a1c00 !important; }
 .nav-toggle {
   display: none; width: 44px; height: 44px; border: none;
   background: var(--blue-700); border-radius: var(--radius);
@@ -129,8 +129,6 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 .btn--gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255,169,45,0.4); }
 .btn--blue { background: var(--blue-500); color: var(--white); }
 .btn--blue:hover { background: var(--blue-600); transform: translateY(-2px); }
-.btn--dark { background: var(--blue-700); color: var(--white) !important; }
-.btn--dark:hover { background: var(--blue-600); }
 .btn--outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.6); }
 .btn--outline:hover { background: rgba(255,255,255,0.12); border-color: var(--white); }
 .btn--ghost { background: transparent; color: var(--blue-700); border-color: var(--blue-500); }
@@ -442,16 +440,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 .quick-nav a { display: inline-flex; align-items: center; justify-content: flex-end; gap: 9px; min-width: 132px; padding: 12px 16px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 6px 22px rgba(13,63,158,.16); color: var(--ink); font: 600 13px/1 var(--font-sans); text-decoration: none; transition: var(--transition); }
 .quick-nav a svg { width: 17px; height: 17px; flex: none; color: var(--blue-500); }
 .quick-nav a:hover { border-color: var(--blue-500); color: var(--blue-600); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(13,63,158,.2); }
-.quick-nav a.qnav-primary { background: var(--blue-500); border-color: var(--blue-500); color: var(--white); }
-.quick-nav a.qnav-primary svg { color: var(--white); }
-.quick-nav a.qnav-primary:hover { background: var(--blue-600); border-color: var(--blue-600); color: var(--white); }
+.quick-nav a.qnav-primary { background: var(--gold); border-color: var(--gold); color: #2a1c00; }
+.quick-nav a.qnav-primary svg { color: #2a1c00; }
+.quick-nav a.qnav-primary:hover { background: var(--gold-light); border-color: var(--gold-light); color: #2a1c00; }
 @media (max-width: 760px) {
   .quick-nav { left: 0; right: 0; bottom: 0; flex-direction: row; gap: 0; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -4px 20px rgba(13,63,158,.1); padding-bottom: env(safe-area-inset-bottom); }
   .quick-nav a { flex: 1; min-width: 0; justify-content: center; border: 0; border-radius: 0; box-shadow: none; padding: 13px 6px; font-size: 13px; background: transparent; }
   .quick-nav a + a { border-left: 1px solid var(--line); }
   .quick-nav a:hover { transform: none; box-shadow: none; }
-  .quick-nav a.qnav-primary { background: var(--blue-050); color: var(--blue-600); }
-  .quick-nav a.qnav-primary svg { color: var(--blue-600); }
+  .quick-nav a.qnav-primary { background: var(--gold); color: #2a1c00; }
+  .quick-nav a.qnav-primary svg { color: #2a1c00; }
   body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 }
 
@@ -533,7 +531,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       <a href="cases.html">客户案例</a>
       <a href="wiki.html">增长百科</a>
       <a href="contact.html">联系我们</a>
-      <a href="contact.html" class="btn btn--dark nav-cta">预约咨询</a>
+      <a href="contact.html" class="btn btn--gold nav-cta">预约咨询</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
       <span></span><span></span>
