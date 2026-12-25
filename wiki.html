@@ -386,6 +386,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 1024px) {
+  .wiki-index-list { grid-template-columns:repeat(2,1fr); }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-aside { max-width: 560px; }
   .split, .founder, .contact-grid { grid-template-columns: 1fr; gap: 44px; }
@@ -478,8 +479,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 .wiki-index-filter:hover { border-color:var(--blue-500); color:var(--blue-600); }
 .wiki-index-filter.is-active { background:var(--blue-500); border-color:var(--blue-500); color:var(--white); }
 .wiki-index-meta { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); margin-bottom:18px; }
-.wiki-index-list { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
-.wiki-card { display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; transition:var(--transition); }
+.wiki-index-list { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.wiki-card { display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:0; overflow:hidden; transition:var(--transition); }
 .wiki-card[hidden] { display:none; }
 .wiki-card:hover { border-color:var(--blue-400); box-shadow:var(--shadow-sm); transform:translateY(-2px); }
 .wiki-card-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
@@ -492,6 +493,9 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 .wiki-card-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:13px; }
 .wiki-card-metric { color:var(--gold-dark); font-weight:600; }
 .wiki-card-more { color:var(--blue-600); font-weight:700; white-space:nowrap; }
+.wiki-card-cover { display:block; width:100%; height:auto; aspect-ratio:960 / 408; object-fit:cover; border-bottom:1px solid var(--line); background:var(--blue-050); }
+.wiki-card-body { display:flex; flex-direction:column; flex:1; padding:16px 18px 0; }
+.wiki-card-foot { margin-left:-18px; margin-right:-18px; padding-left:18px; padding-right:18px; }
 .wiki-index-empty { display:none; text-align:center; padding:40px 20px; color:var(--muted); border:1px dashed var(--line); border-radius:var(--radius); }
 .wiki-index-empty.is-show { display:block; }
 
@@ -722,150 +726,150 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     </div>
     <div class="wiki-index-meta"><span id="wikiIndexCount">共 24 篇解决方案</span><span class="wiki-updated">最近更新：2026-12-25</span></div>
     <div class="wiki-index-list" id="wikiIndexList">
-      <a href="wiki-01-low-views.html" class="wiki-card" data-cat="曝光流量" data-search="笔记发了几十篇，阅读量一直卡在几百，问题出在哪？ 阅读量卡在几百，通常不是发得不够多，而是选题和标题没有命中患者真实会搜、会在意的问题，内容在分发的第一道筛选就停住了。 收藏率与搜索来源占比，而不是单看点赞">
+      <a href="wiki-01-low-views.html" class="wiki-card" data-cat="曝光流量" data-search="笔记发了几十篇，阅读量一直卡在几百，问题出在哪？ 阅读量卡在几百，通常不是发得不够多，而是选题和标题没有命中患者真实会搜、会在意的问题，内容在分发的第一道筛选就停住了。 收藏率与搜索来源占比，而不是单看点赞"><img class="wiki-card-cover" src="covers/hongfeng-wiki-01-low-views-cover.png" alt="笔记发了几十篇，阅读量一直卡在几百，问题出在哪？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">01</span><span class="wiki-card-tag">曝光流量</span></div>
         <h3>笔记发了几十篇，阅读量一直卡在几百，问题出在哪？</h3>
         <p>阅读量卡在几百，通常不是发得不够多，而是选题和标题没有命中患者真实会搜、会在意的问题，内容在分发的第一道筛选就停住了。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：收藏率与搜索来源占比，而不是单看点赞</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-02-search-keywords.html" class="wiki-card" data-cat="曝光流量" data-search="口腔机构怎么布局搜索词，让患者主动搜到你？ 搜索词带来的不是围观而是就诊意图；把「项目词、人群词、决策词、地域词」四类词组成词库，一词一题地铺开，才有可能在患者主动搜索时占住位置。 搜索来源占比、核心词下的笔记占位数量">
+      </div></a>
+      <a href="wiki-02-search-keywords.html" class="wiki-card" data-cat="曝光流量" data-search="口腔机构怎么布局搜索词，让患者主动搜到你？ 搜索词带来的不是围观而是就诊意图；把「项目词、人群词、决策词、地域词」四类词组成词库，一词一题地铺开，才有可能在患者主动搜索时占住位置。 搜索来源占比、核心词下的笔记占位数量"><img class="wiki-card-cover" src="covers/hongfeng-wiki-02-search-keywords-cover.png" alt="口腔机构怎么布局搜索词，让患者主动搜到你？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">02</span><span class="wiki-card-tag">曝光流量</span></div>
         <h3>口腔机构怎么布局搜索词，让患者主动搜到你？</h3>
         <p>搜索词带来的不是围观而是就诊意图；把「项目词、人群词、决策词、地域词」四类词组成词库，一词一题地铺开，才有可能在患者主动搜索时占住位置。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：搜索来源占比、核心词下的笔记占位数量</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-03-traffic-restriction.html" class="wiki-card" data-cat="曝光流量" data-search="笔记发出去没流量，甚至疑似被限流，该怎么排查？ 先查单篇内容与合规硬伤，再做封面与标题 A/B，最后才判断账号状态；一上来就换号重来，通常把真正的问题带进了新号。 单篇曝光、封面点击率、平台违规提示次数">
+      </div></a>
+      <a href="wiki-03-traffic-restriction.html" class="wiki-card" data-cat="曝光流量" data-search="笔记发出去没流量，甚至疑似被限流，该怎么排查？ 先查单篇内容与合规硬伤，再做封面与标题 A/B，最后才判断账号状态；一上来就换号重来，通常把真正的问题带进了新号。 单篇曝光、封面点击率、平台违规提示次数"><img class="wiki-card-cover" src="covers/hongfeng-wiki-03-traffic-restriction-cover.png" alt="笔记发出去没流量，甚至疑似被限流，该怎么排查？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">03</span><span class="wiki-card-tag">曝光流量</span></div>
         <h3>笔记发出去没流量，甚至疑似被限流，该怎么排查？</h3>
         <p>先查单篇内容与合规硬伤，再做封面与标题 A/B，最后才判断账号状态；一上来就换号重来，通常把真正的问题带进了新号。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：单篇曝光、封面点击率、平台违规提示次数</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-04-doctor-content.html" class="wiki-card" data-cat="内容生产" data-search="医生不会写文案、不愿出镜，内容怎么稳定产出来？ 别要求医生从选题写到剪辑；把专业输出压成「3 分钟口述答疑」，由内容中台完成选题、脚本骨架与后期，才能稳定排产。 单条素材产出篇数、每周排产完成率">
+      </div></a>
+      <a href="wiki-04-doctor-content.html" class="wiki-card" data-cat="内容生产" data-search="医生不会写文案、不愿出镜，内容怎么稳定产出来？ 别要求医生从选题写到剪辑；把专业输出压成「3 分钟口述答疑」，由内容中台完成选题、脚本骨架与后期，才能稳定排产。 单条素材产出篇数、每周排产完成率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-04-doctor-content-cover.png" alt="医生不会写文案、不愿出镜，内容怎么稳定产出来？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">04</span><span class="wiki-card-tag">内容生产</span></div>
         <h3>医生不会写文案、不愿出镜，内容怎么稳定产出来？</h3>
         <p>别要求医生从选题写到剪辑；把专业输出压成「3 分钟口述答疑」，由内容中台完成选题、脚本骨架与后期，才能稳定排产。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：单条素材产出篇数、每周排产完成率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-05-project-content.html" class="wiki-card" data-cat="内容生产" data-search="种植、正畸、洗牙这些项目，内容分别该写什么？ 不要按项目写成「介绍＋报价」，要按患者决策阶段写：认知期讲症状与误区，对比期讲方式差异与费用构成，决策期讲流程与资质，术后期讲护理与复诊。 各阶段内容的收藏率与私信转化率">
+      </div></a>
+      <a href="wiki-05-project-content.html" class="wiki-card" data-cat="内容生产" data-search="种植、正畸、洗牙这些项目，内容分别该写什么？ 不要按项目写成「介绍＋报价」，要按患者决策阶段写：认知期讲症状与误区，对比期讲方式差异与费用构成，决策期讲流程与资质，术后期讲护理与复诊。 各阶段内容的收藏率与私信转化率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-05-project-content-cover.png" alt="种植、正畸、洗牙这些项目，内容分别该写什么？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">05</span><span class="wiki-card-tag">内容生产</span></div>
         <h3>种植、正畸、洗牙这些项目，内容分别该写什么？</h3>
         <p>不要按项目写成「介绍＋报价」，要按患者决策阶段写：认知期讲症状与误区，对比期讲方式差异与费用构成，决策期讲流程与资质，术后期讲护理与复诊。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：各阶段内容的收藏率与私信转化率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-06-patient-consent.html" class="wiki-card" data-cat="内容生产" data-search="想发患者真实反馈，怎么拿到授权又不显得像广告？ 把患者反馈写成「就诊感受＋过程细节」，先拿书面授权并留档，隐去可识别信息、不用前后对比图，真实感反而比效果图更可信。 收藏率、评论中的真实提问量、授权合规率">
+      </div></a>
+      <a href="wiki-06-patient-consent.html" class="wiki-card" data-cat="内容生产" data-search="想发患者真实反馈，怎么拿到授权又不显得像广告？ 把患者反馈写成「就诊感受＋过程细节」，先拿书面授权并留档，隐去可识别信息、不用前后对比图，真实感反而比效果图更可信。 收藏率、评论中的真实提问量、授权合规率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-06-patient-consent-cover.png" alt="想发患者真实反馈，怎么拿到授权又不显得像广告？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">06</span><span class="wiki-card-tag">内容生产</span></div>
         <h3>想发患者真实反馈，怎么拿到授权又不显得像广告？</h3>
         <p>把患者反馈写成「就诊感受＋过程细节」，先拿书面授权并留档，隐去可识别信息、不用前后对比图，真实感反而比效果图更可信。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：收藏率、评论中的真实提问量、授权合规率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-07-account-matrix.html" class="wiki-card" data-cat="账号矩阵" data-search="到底该开几个账号？老板号、员工号、客户号怎么分工？ 账号数量应该由「六角色职责」反推，而不是先注册再想发什么；起步跑通 3～5 个主力号，数据稳定后再扩规模。 各角色账号的互动率与私信量，而不是只比粉丝数">
+      </div></a>
+      <a href="wiki-07-account-matrix.html" class="wiki-card" data-cat="账号矩阵" data-search="到底该开几个账号？老板号、员工号、客户号怎么分工？ 账号数量应该由「六角色职责」反推，而不是先注册再想发什么；起步跑通 3～5 个主力号，数据稳定后再扩规模。 各角色账号的互动率与私信量，而不是只比粉丝数"><img class="wiki-card-cover" src="covers/hongfeng-wiki-07-account-matrix-cover.png" alt="到底该开几个账号？老板号、员工号、客户号怎么分工？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">07</span><span class="wiki-card-tag">账号矩阵</span></div>
         <h3>到底该开几个账号？老板号、员工号、客户号怎么分工？</h3>
         <p>账号数量应该由「六角色职责」反推，而不是先注册再想发什么；起步跑通 3～5 个主力号，数据稳定后再扩规模。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：各角色账号的互动率与私信量，而不是只比粉丝数</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-08-owner-ip.html" class="wiki-card" data-cat="账号矩阵" data-search="院长 / 老板 IP 号该讲什么，才不像硬广？ 把个人号定位成「专业判断者」而不是「销售」：讲怎么选、什么情况不适合做、价格差异从哪来，客户自己会得出需要面诊的结论。 评论区的专业提问量、私信 → 加微率">
+      </div></a>
+      <a href="wiki-08-owner-ip.html" class="wiki-card" data-cat="账号矩阵" data-search="院长 / 老板 IP 号该讲什么，才不像硬广？ 把个人号定位成「专业判断者」而不是「销售」：讲怎么选、什么情况不适合做、价格差异从哪来，客户自己会得出需要面诊的结论。 评论区的专业提问量、私信 → 加微率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-08-owner-ip-cover.png" alt="院长 / 老板 IP 号该讲什么，才不像硬广？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">08</span><span class="wiki-card-tag">账号矩阵</span></div>
         <h3>院长 / 老板 IP 号该讲什么，才不像硬广？</h3>
         <p>把个人号定位成「专业判断者」而不是「销售」：讲怎么选、什么情况不适合做、价格差异从哪来，客户自己会得出需要面诊的结论。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：评论区的专业提问量、私信 → 加微率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-09-content-silo.html" class="wiki-card" data-cat="账号矩阵" data-search="多个账号发同一家机构，内容怎么避免重复和内耗？ 用一张「角色 × 内容类型」分工表提前定死谁讲什么，同一素材按角色视角二次改写，事实口径统一而表达语气分开。 跨号内容重复率、单号独立涨粉与私信量">
+      </div></a>
+      <a href="wiki-09-content-silo.html" class="wiki-card" data-cat="账号矩阵" data-search="多个账号发同一家机构，内容怎么避免重复和内耗？ 用一张「角色 × 内容类型」分工表提前定死谁讲什么，同一素材按角色视角二次改写，事实口径统一而表达语气分开。 跨号内容重复率、单号独立涨粉与私信量"><img class="wiki-card-cover" src="covers/hongfeng-wiki-09-content-silo-cover.png" alt="多个账号发同一家机构，内容怎么避免重复和内耗？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">09</span><span class="wiki-card-tag">账号矩阵</span></div>
         <h3>多个账号发同一家机构，内容怎么避免重复和内耗？</h3>
         <p>用一张「角色 × 内容类型」分工表提前定死谁讲什么，同一素材按角色视角二次改写，事实口径统一而表达语气分开。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：跨号内容重复率、单号独立涨粉与私信量</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-10-dm-conversion.html" class="wiki-card" data-cat="评论私信" data-search="评论和私信不少，但一聊就断，加不上微信怎么办？ 公开评论只做专业答疑，私信先给一个具体、低成本的下一步；上来就甩联系方式或硬推预约，既触发风控，也把信任聊没了。 私信 → 加微率、加微 → 到店率">
+      </div></a>
+      <a href="wiki-10-dm-conversion.html" class="wiki-card" data-cat="评论私信" data-search="评论和私信不少，但一聊就断，加不上微信怎么办？ 公开评论只做专业答疑，私信先给一个具体、低成本的下一步；上来就甩联系方式或硬推预约，既触发风控，也把信任聊没了。 私信 → 加微率、加微 → 到店率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-10-dm-conversion-cover.png" alt="评论和私信不少，但一聊就断，加不上微信怎么办？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">10</span><span class="wiki-card-tag">评论私信</span></div>
         <h3>评论和私信不少，但一聊就断，加不上微信怎么办？</h3>
         <p>公开评论只做专业答疑，私信先给一个具体、低成本的下一步；上来就甩联系方式或硬推预约，既触发风控，也把信任聊没了。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：私信 → 加微率、加微 → 到店率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-11-price-comments.html" class="wiki-card" data-cat="评论私信" data-search="评论区有人问「多少钱」「你们家贵不贵」，该怎么回？ 公开评论只给「影响因素＋判断框架」，不给具体报价、不留联系方式；让患者理解差异从哪来，比丢一个数字更能建立专业感。 评论 → 私信转化率、公开评论的专业互动质量">
+      </div></a>
+      <a href="wiki-11-price-comments.html" class="wiki-card" data-cat="评论私信" data-search="评论区有人问「多少钱」「你们家贵不贵」，该怎么回？ 公开评论只给「影响因素＋判断框架」，不给具体报价、不留联系方式；让患者理解差异从哪来，比丢一个数字更能建立专业感。 评论 → 私信转化率、公开评论的专业互动质量"><img class="wiki-card-cover" src="covers/hongfeng-wiki-11-price-comments-cover.png" alt="评论区有人问「多少钱」「你们家贵不贵」，该怎么回？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">11</span><span class="wiki-card-tag">评论私信</span></div>
         <h3>评论区有人问「多少钱」「你们家贵不贵」，该怎么回？</h3>
         <p>公开评论只给「影响因素＋判断框架」，不给具体报价、不留联系方式；让患者理解差异从哪来，比丢一个数字更能建立专业感。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：评论 → 私信转化率、公开评论的专业互动质量</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-12-dm-sop.html" class="wiki-card" data-cat="评论私信" data-search="私信量上来后客服接不过来，怎么搭一套不漏单的 SOP？ 固定「首响 → 需求分类 → 给下一步 → 加微 → 建档 → 到店前确认」六步流程，配话术库与来源标注，用登记表每天核对未跟进清单。 首响时长、私信 → 加微率、漏跟率">
+      </div></a>
+      <a href="wiki-12-dm-sop.html" class="wiki-card" data-cat="评论私信" data-search="私信量上来后客服接不过来，怎么搭一套不漏单的 SOP？ 固定「首响 → 需求分类 → 给下一步 → 加微 → 建档 → 到店前确认」六步流程，配话术库与来源标注，用登记表每天核对未跟进清单。 首响时长、私信 → 加微率、漏跟率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-12-dm-sop-cover.png" alt="私信量上来后客服接不过来，怎么搭一套不漏单的 SOP？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">12</span><span class="wiki-card-tag">评论私信</span></div>
         <h3>私信量上来后客服接不过来，怎么搭一套不漏单的 SOP？</h3>
         <p>固定「首响 → 需求分类 → 给下一步 → 加微 → 建档 → 到店前确认」六步流程，配话术库与来源标注，用登记表每天核对未跟进清单。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：首响时长、私信 → 加微率、漏跟率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-13-wechat-no-show.html" class="wiki-card" data-cat="到店转化" data-search="加了微信却不来店，客户到底在犹豫什么？ 客户卡住的往往不是时间，而是「怕被坑、怕疼、怕花冤枉钱」；先问出属于价格、信任还是决策犹豫，再用确定性而非优惠去补。 加微 → 到店转化率、到店前流失原因分布">
+      </div></a>
+      <a href="wiki-13-wechat-no-show.html" class="wiki-card" data-cat="到店转化" data-search="加了微信却不来店，客户到底在犹豫什么？ 客户卡住的往往不是时间，而是「怕被坑、怕疼、怕花冤枉钱」；先问出属于价格、信任还是决策犹豫，再用确定性而非优惠去补。 加微 → 到店转化率、到店前流失原因分布"><img class="wiki-card-cover" src="covers/hongfeng-wiki-13-wechat-no-show-cover.png" alt="加了微信却不来店，客户到底在犹豫什么？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">13</span><span class="wiki-card-tag">到店转化</span></div>
         <h3>加了微信却不来店，客户到底在犹豫什么？</h3>
         <p>客户卡住的往往不是时间，而是「怕被坑、怕疼、怕花冤枉钱」；先问出属于价格、信任还是决策犹豫，再用确定性而非优惠去补。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：加微 → 到店转化率、到店前流失原因分布</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-14-referral.html" class="wiki-card" data-cat="到店转化" data-search="到店成交后，怎么把客户变成持续转介绍的内容资产？ 成交不是终点：术后 24 小时与第 7 天先做关怀、在满意度最高时邀请授权分享，再把授权内容回流到矩阵，形成口碑循环。 老客转介绍占比、授权内容产出数、复诊率">
+      </div></a>
+      <a href="wiki-14-referral.html" class="wiki-card" data-cat="到店转化" data-search="到店成交后，怎么把客户变成持续转介绍的内容资产？ 成交不是终点：术后 24 小时与第 7 天先做关怀、在满意度最高时邀请授权分享，再把授权内容回流到矩阵，形成口碑循环。 老客转介绍占比、授权内容产出数、复诊率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-14-referral-cover.png" alt="到店成交后，怎么把客户变成持续转介绍的内容资产？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">14</span><span class="wiki-card-tag">到店转化</span></div>
         <h3>到店成交后，怎么把客户变成持续转介绍的内容资产？</h3>
         <p>成交不是终点：术后 24 小时与第 7 天先做关怀、在满意度最高时邀请授权分享，再把授权内容回流到矩阵，形成口碑循环。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：老客转介绍占比、授权内容产出数、复诊率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-15-compliance-banned.html" class="wiki-card" data-cat="合规红线" data-search="小红书发口腔内容，哪些话绝对不能说？ 避开绝对化用语、疗效承诺、前后对比图与站外联系方式；发布前用一句话自查：「这句话，患者会不会把它当成诊疗承诺？」 平台违规提示次数、内容审核通过率">
+      </div></a>
+      <a href="wiki-15-compliance-banned.html" class="wiki-card" data-cat="合规红线" data-search="小红书发口腔内容，哪些话绝对不能说？ 避开绝对化用语、疗效承诺、前后对比图与站外联系方式；发布前用一句话自查：「这句话，患者会不会把它当成诊疗承诺？」 平台违规提示次数、内容审核通过率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-15-compliance-banned-cover.png" alt="小红书发口腔内容，哪些话绝对不能说？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">15</span><span class="wiki-card-tag wiki-card-tag--red">合规红线</span></div>
         <h3>小红书发口腔内容，哪些话绝对不能说？</h3>
         <p>避开绝对化用语、疗效承诺、前后对比图与站外联系方式；发布前用一句话自查：「这句话，患者会不会把它当成诊疗承诺？」</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：平台违规提示次数、内容审核通过率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-16-medical-credentials.html" class="wiki-card" data-cat="合规红线" data-search="医疗资质、医生信息怎么展示才可信又不越界？ 只展示可核验的客观信息——执业范围、职称、机构资质与真实流程；用「过程与标准」替代「权威背书」，涉及方案一律加面诊边界。 评论区资质相关提问的应答率、私信 → 到店率">
+      </div></a>
+      <a href="wiki-16-medical-credentials.html" class="wiki-card" data-cat="合规红线" data-search="医疗资质、医生信息怎么展示才可信又不越界？ 只展示可核验的客观信息——执业范围、职称、机构资质与真实流程；用「过程与标准」替代「权威背书」，涉及方案一律加面诊边界。 评论区资质相关提问的应答率、私信 → 到店率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-16-medical-credentials-cover.png" alt="医疗资质、医生信息怎么展示才可信又不越界？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">16</span><span class="wiki-card-tag wiki-card-tag--red">合规红线</span></div>
         <h3>医疗资质、医生信息怎么展示才可信又不越界？</h3>
         <p>只展示可核验的客观信息——执业范围、职称、机构资质与真实流程；用「过程与标准」替代「权威背书」，涉及方案一律加面诊边界。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：评论区资质相关提问的应答率、私信 → 到店率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-17-14-day-launch.html" class="wiki-card" data-cat="账号矩阵" data-search="新项目启动矩阵，14 天具体怎么排？ 一句话结论：先把调研、账号、素材、脚本、发布、承接和复盘排进 14 天，每天只验收一个明确输出物；不要边做边想，导致账号开了却内容不断。 核心指标：14 天里程碑完成率、试发布内容合格率、首个有效私信出现时间">
+      </div></a>
+      <a href="wiki-17-14-day-launch.html" class="wiki-card" data-cat="账号矩阵" data-search="新项目启动矩阵，14 天具体怎么排？ 一句话结论：先把调研、账号、素材、脚本、发布、承接和复盘排进 14 天，每天只验收一个明确输出物；不要边做边想，导致账号开了却内容不断。 核心指标：14 天里程碑完成率、试发布内容合格率、首个有效私信出现时间"><img class="wiki-card-cover" src="covers/hongfeng-wiki-17-14-day-launch-cover.png" alt="新项目启动矩阵，14 天具体怎么排？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">17</span><span class="wiki-card-tag">账号矩阵</span></div>
         <h3>新项目启动矩阵，14 天具体怎么排？</h3>
         <p>先把调研、账号、素材、脚本、发布、承接和复盘排进 14 天，每天只验收一个明确输出物；不要边做边想，导致账号开了却内容不断。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：14 天里程碑完成率、试发布内容合格率、首个有效私信出现时间</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-18-account-inventory.html" class="wiki-card" data-cat="账号矩阵" data-search="账号越开越乱？用一张账号档案表管住账号、设备与内容分工 一句话结论：账号不是注册完就结束，每个号都要有档案、负责人、内容边界、发布频率和复盘指标；没有档案的账号，不进入正式排产。 核心指标：账号资料完整率、按计划更新率、违规提示次数、单号有效私信量">
+      </div></a>
+      <a href="wiki-18-account-inventory.html" class="wiki-card" data-cat="账号矩阵" data-search="账号越开越乱？用一张账号档案表管住账号、设备与内容分工 一句话结论：账号不是注册完就结束，每个号都要有档案、负责人、内容边界、发布频率和复盘指标；没有档案的账号，不进入正式排产。 核心指标：账号资料完整率、按计划更新率、违规提示次数、单号有效私信量"><img class="wiki-card-cover" src="covers/hongfeng-wiki-18-account-inventory-cover.png" alt="账号越开越乱？用一张账号档案表管住账号、设备与内容分工封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">18</span><span class="wiki-card-tag">账号矩阵</span></div>
         <h3>账号越开越乱？用一张账号档案表管住账号、设备与内容分工</h3>
         <p>账号不是注册完就结束，每个号都要有档案、负责人、内容边界、发布频率和复盘指标；没有档案的账号，不进入正式排产。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：账号资料完整率、按计划更新率、违规提示次数、单号有效私信量</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-19-script-template.html" class="wiki-card" data-cat="内容生产" data-search="不会写脚本？用「填空题脚本表」把拍摄和剪辑标准化 一句话结论：不要把写脚本当成创作，把它当成填表；先确定目标人群、核心问题和行动引导，再拆成镜头、口播和字幕，拍摄与剪辑就有了统一说明书。 核心指标：脚本一次通过率、单条脚本拍摄完成率、单次拍摄产出可用素材数">
+      </div></a>
+      <a href="wiki-19-script-template.html" class="wiki-card" data-cat="内容生产" data-search="不会写脚本？用「填空题脚本表」把拍摄和剪辑标准化 一句话结论：不要把写脚本当成创作，把它当成填表；先确定目标人群、核心问题和行动引导，再拆成镜头、口播和字幕，拍摄与剪辑就有了统一说明书。 核心指标：脚本一次通过率、单条脚本拍摄完成率、单次拍摄产出可用素材数"><img class="wiki-card-cover" src="covers/hongfeng-wiki-19-script-template-cover.png" alt="不会写脚本？用「填空题脚本表」把拍摄和剪辑标准化封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">19</span><span class="wiki-card-tag">内容生产</span></div>
         <h3>不会写脚本？用「填空题脚本表」把拍摄和剪辑标准化</h3>
         <p>不要把写脚本当成创作，把它当成填表；先确定目标人群、核心问题和行动引导，再拆成镜头、口播和字幕，拍摄与剪辑就有了统一说明书。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：脚本一次通过率、单条脚本拍摄完成率、单次拍摄产出可用素材数</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-20-publishing-dashboard.html" class="wiki-card" data-cat="内容生产" data-search="每天发了什么、哪条有效？用发布登记表和周复盘接上数据 一句话结论：发布不是发完就结束；每条内容都要留下链接、账号、时间、选题、数据和来源线索，周末用同一张表复盘，才能知道下一周该加什么、停什么。 核心指标：发布完成率、单条内容有效线索率、选题累计私信量、周复盘动作完成率">
+      </div></a>
+      <a href="wiki-20-publishing-dashboard.html" class="wiki-card" data-cat="内容生产" data-search="每天发了什么、哪条有效？用发布登记表和周复盘接上数据 一句话结论：发布不是发完就结束；每条内容都要留下链接、账号、时间、选题、数据和来源线索，周末用同一张表复盘，才能知道下一周该加什么、停什么。 核心指标：发布完成率、单条内容有效线索率、选题累计私信量、周复盘动作完成率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-20-publishing-dashboard-cover.png" alt="每天发了什么、哪条有效？用发布登记表和周复盘接上数据封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">20</span><span class="wiki-card-tag">内容生产</span></div>
         <h3>每天发了什么、哪条有效？用发布登记表和周复盘接上数据</h3>
         <p>发布不是发完就结束；每条内容都要留下链接、账号、时间、选题、数据和来源线索，周末用同一张表复盘，才能知道下一周该加什么、停什么。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：发布完成率、单条内容有效线索率、选题累计私信量、周复盘动作完成率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-21-arrival-attribution.html" class="wiki-card" data-cat="到店转化" data-search="患者到店却说不出从哪来？用双字段登记表做内容归因 一句话结论：到店登记至少问两项——「从哪个区域来」和「看过哪条内容或哪个账号」；区域看人群覆盖，内容看到店效率，两项一起才能指导下一轮投放和排产。 核心指标：来源登记完整率、各区域到店占比、各选题到店转化率、高转化内容复用率">
+      </div></a>
+      <a href="wiki-21-arrival-attribution.html" class="wiki-card" data-cat="到店转化" data-search="患者到店却说不出从哪来？用双字段登记表做内容归因 一句话结论：到店登记至少问两项——「从哪个区域来」和「看过哪条内容或哪个账号」；区域看人群覆盖，内容看到店效率，两项一起才能指导下一轮投放和排产。 核心指标：来源登记完整率、各区域到店占比、各选题到店转化率、高转化内容复用率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-21-arrival-attribution-cover.png" alt="患者到店却说不出从哪来？用双字段登记表做内容归因封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">21</span><span class="wiki-card-tag">到店转化</span></div>
         <h3>患者到店却说不出从哪来？用双字段登记表做内容归因</h3>
         <p>到店登记至少问两项——「从哪个区域来」和「看过哪条内容或哪个账号」；区域看人群覆盖，内容看到店效率，两项一起才能指导下一轮投放和排产。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：来源登记完整率、各区域到店占比、各选题到店转化率、高转化内容复用率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-22-local-research.html" class="wiki-card" data-cat="曝光流量" data-search="做矩阵前要不要先调研周边？用 5km 调研表确定人群、竞对与内容方向 一句话结论：矩阵启动前先做一次周边调研，重点不是收集大量截图，而是回答三个问题——周边是谁、同行怎么讲、我们该补哪块内容。 核心指标：调研结论完整度、首批选题命中率、目标区域到店占比、竞对内容缺口覆盖率">
+      </div></a>
+      <a href="wiki-22-local-research.html" class="wiki-card" data-cat="曝光流量" data-search="做矩阵前要不要先调研周边？用 5km 调研表确定人群、竞对与内容方向 一句话结论：矩阵启动前先做一次周边调研，重点不是收集大量截图，而是回答三个问题——周边是谁、同行怎么讲、我们该补哪块内容。 核心指标：调研结论完整度、首批选题命中率、目标区域到店占比、竞对内容缺口覆盖率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-22-local-research-cover.png" alt="做矩阵前要不要先调研周边？用 5km 调研表确定人群、竞对与内容方向封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">22</span><span class="wiki-card-tag">曝光流量</span></div>
         <h3>做矩阵前要不要先调研周边？用 5km 调研表确定人群、竞对与内容方向</h3>
         <p>矩阵启动前先做一次周边调研，重点不是收集大量截图，而是回答三个问题——周边是谁、同行怎么讲、我们该补哪块内容。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：调研结论完整度、首批选题命中率、目标区域到店占比、竞对内容缺口覆盖率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-23-matrix-compliance.html" class="wiki-card" data-cat="合规红线" data-search="多账号发同一家机构，怎样避免未授权、口径混乱和医疗违规？ 一句话结论：矩阵不是复制粘贴；账号身份、内容授权、专业口径和患者隐私都要有统一规则，先合规再放量，否则一个账号的问题可能拖累整套矩阵。 核心指标：账号授权完整率、内容审核通过率、违规提示次数、患者素材授权率">
+      </div></a>
+      <a href="wiki-23-matrix-compliance.html" class="wiki-card" data-cat="合规红线" data-search="多账号发同一家机构，怎样避免未授权、口径混乱和医疗违规？ 一句话结论：矩阵不是复制粘贴；账号身份、内容授权、专业口径和患者隐私都要有统一规则，先合规再放量，否则一个账号的问题可能拖累整套矩阵。 核心指标：账号授权完整率、内容审核通过率、违规提示次数、患者素材授权率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-23-matrix-compliance-cover.png" alt="多账号发同一家机构，怎样避免未授权、口径混乱和医疗违规？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">23</span><span class="wiki-card-tag wiki-card-tag--red">合规红线</span></div>
         <h3>多账号发同一家机构，怎样避免未授权、口径混乱和医疗违规？</h3>
         <p>矩阵不是复制粘贴；账号身份、内容授权、专业口径和患者隐私都要有统一规则，先合规再放量，否则一个账号的问题可能拖累整套矩阵。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：账号授权完整率、内容审核通过率、违规提示次数、患者素材授权率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-      <a href="wiki-24-scale-up.html" class="wiki-card" data-cat="账号矩阵" data-search="单店跑通后什么时候扩账号？用 4 周稳定线决定是否复制 一句话结论：扩号不是看粉丝数，而是看流程是否稳定、内容是否合格、承接是否跟得上；连续 4 周跑通三条线，再考虑增加账号或复制门店。 核心指标：连续稳定周数、扩号后内容合格率、私信漏跟率、新账号有效线索率">
+      </div></a>
+      <a href="wiki-24-scale-up.html" class="wiki-card" data-cat="账号矩阵" data-search="单店跑通后什么时候扩账号？用 4 周稳定线决定是否复制 一句话结论：扩号不是看粉丝数，而是看流程是否稳定、内容是否合格、承接是否跟得上；连续 4 周跑通三条线，再考虑增加账号或复制门店。 核心指标：连续稳定周数、扩号后内容合格率、私信漏跟率、新账号有效线索率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-24-scale-up-cover.png" alt="单店跑通后什么时候扩账号？用 4 周稳定线决定是否复制封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">24</span><span class="wiki-card-tag">账号矩阵</span></div>
         <h3>单店跑通后什么时候扩账号？用 4 周稳定线决定是否复制</h3>
         <p>扩号不是看粉丝数，而是看流程是否稳定、内容是否合格、承接是否跟得上；连续 4 周跑通三条线，再考虑增加账号或复制门店。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：连续稳定周数、扩号后内容合格率、私信漏跟率、新账号有效线索率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
+      </div></a>
     </div>
     <div class="wiki-index-empty" id="wikiIndexEmpty">没有找到匹配的问题，换个关键词试试；也可以直接把问题发给我们，补进百科。</div>
     <div style="text-align:center;margin-top:36px"><a href="contact.html" class="btn btn--blue">没找到答案？把问题发给我们 →</a></div>

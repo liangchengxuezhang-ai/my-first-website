@@ -386,6 +386,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 1024px) {
+  .wiki-index-list { grid-template-columns:repeat(2,1fr); }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-aside { max-width: 560px; }
   .split, .founder, .contact-grid { grid-template-columns: 1fr; gap: 44px; }
@@ -478,8 +479,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 .wiki-index-filter:hover { border-color:var(--blue-500); color:var(--blue-600); }
 .wiki-index-filter.is-active { background:var(--blue-500); border-color:var(--blue-500); color:var(--white); }
 .wiki-index-meta { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); margin-bottom:18px; }
-.wiki-index-list { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
-.wiki-card { display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; transition:var(--transition); }
+.wiki-index-list { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.wiki-card { display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:0; overflow:hidden; transition:var(--transition); }
 .wiki-card[hidden] { display:none; }
 .wiki-card:hover { border-color:var(--blue-400); box-shadow:var(--shadow-sm); transform:translateY(-2px); }
 .wiki-card-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
@@ -492,6 +493,9 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 .wiki-card-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:13px; }
 .wiki-card-metric { color:var(--gold-dark); font-weight:600; }
 .wiki-card-more { color:var(--blue-600); font-weight:700; white-space:nowrap; }
+.wiki-card-cover { display:block; width:100%; height:auto; aspect-ratio:960 / 408; object-fit:cover; border-bottom:1px solid var(--line); background:var(--blue-050); }
+.wiki-card-body { display:flex; flex-direction:column; flex:1; padding:16px 18px 0; }
+.wiki-card-foot { margin-left:-18px; margin-right:-18px; padding-left:18px; padding-right:18px; }
 .wiki-index-empty { display:none; text-align:center; padding:40px 20px; color:var(--muted); border:1px dashed var(--line); border-radius:var(--radius); }
 .wiki-index-empty.is-show { display:block; }
 
@@ -674,44 +678,44 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   </section>
 
 <div class="section" style="padding-top:16px;padding-bottom:8px;"><div class="container"><div class="topic-bar"><a href="wiki-matrix.html" class="topic-pill">小红书矩阵<span class="pill-num">15</span></a><a href="wiki-private.html" class="topic-pill is-active">私域布局<span class="pill-num">6</span></a><a href="wiki-qa.html" class="topic-pill">问题答疑区<span class="pill-num">12</span></a><a href="wiki.html" class="topic-pill">全部百科<span class="pill-num">24</span></a></div></div></div><section class="section section--soft"><div class="container"><div class="section-head"><span class="eyebrow">私域布局</span><h2 class="section-title">从评论私信，到到店与转介绍</h2><p class="section-lead">流量进来之后真正的分水岭在承接：公开评论怎么回、私信怎么接、加上微信为什么不来、到店后怎么让客户愿意分享。</p></div><div class="private-flow"><div class="private-step"><b>01 公开互动</b><p>评论与价格问题公开答，不回避、不硬推，让围观者先建立信任。</p></div><div class="private-step"><b>02 私信承接</b><p>用固定 SOP 接住咨询，动作清楚、不漏单，把对话自然引到加微。</p></div><div class="private-step"><b>03 到店转化</b><p>识别客户犹豫点，用低门槛首次动作打消顾虑，并做清内容归因。</p></div><div class="private-step"><b>04 老客口碑</b><p>把术后认真变成可感知体验，让满意客户沉淀成持续转介绍资产。</p></div></div><div class="group-block"><div class="group-head"><h2>评论私信</h2><span class="group-tag">3 篇</span><span>公开答疑、价格回复与不漏单的承接 SOP</span></div><div class="wiki-index-list">
-<a href="wiki-10-dm-conversion.html" class="wiki-card" data-cat="评论私信" data-search="评论和私信不少，但一聊就断，加不上微信怎么办？ 公开评论只做专业答疑，私信先给一个具体、低成本的下一步；上来就甩联系方式或硬推预约，既触发风控，也把信任聊没了。 私信 → 加微率、加微 → 到店率">
+<a href="wiki-10-dm-conversion.html" class="wiki-card" data-cat="评论私信" data-search="评论和私信不少，但一聊就断，加不上微信怎么办？ 公开评论只做专业答疑，私信先给一个具体、低成本的下一步；上来就甩联系方式或硬推预约，既触发风控，也把信任聊没了。 私信 → 加微率、加微 → 到店率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-10-dm-conversion-cover.png" alt="评论和私信不少，但一聊就断，加不上微信怎么办？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">10</span><span class="wiki-card-tag">评论私信</span></div>
         <h3>评论和私信不少，但一聊就断，加不上微信怎么办？</h3>
         <p>公开评论只做专业答疑，私信先给一个具体、低成本的下一步；上来就甩联系方式或硬推预约，既触发风控，也把信任聊没了。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：私信 → 加微率、加微 → 到店率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-<a href="wiki-11-price-comments.html" class="wiki-card" data-cat="评论私信" data-search="评论区有人问「多少钱」「你们家贵不贵」，该怎么回？ 公开评论只给「影响因素＋判断框架」，不给具体报价、不留联系方式；让患者理解差异从哪来，比丢一个数字更能建立专业感。 评论 → 私信转化率、公开评论的专业互动质量">
+      </div></a>
+<a href="wiki-11-price-comments.html" class="wiki-card" data-cat="评论私信" data-search="评论区有人问「多少钱」「你们家贵不贵」，该怎么回？ 公开评论只给「影响因素＋判断框架」，不给具体报价、不留联系方式；让患者理解差异从哪来，比丢一个数字更能建立专业感。 评论 → 私信转化率、公开评论的专业互动质量"><img class="wiki-card-cover" src="covers/hongfeng-wiki-11-price-comments-cover.png" alt="评论区有人问「多少钱」「你们家贵不贵」，该怎么回？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">11</span><span class="wiki-card-tag">评论私信</span></div>
         <h3>评论区有人问「多少钱」「你们家贵不贵」，该怎么回？</h3>
         <p>公开评论只给「影响因素＋判断框架」，不给具体报价、不留联系方式；让患者理解差异从哪来，比丢一个数字更能建立专业感。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：评论 → 私信转化率、公开评论的专业互动质量</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-<a href="wiki-12-dm-sop.html" class="wiki-card" data-cat="评论私信" data-search="私信量上来后客服接不过来，怎么搭一套不漏单的 SOP？ 固定「首响 → 需求分类 → 给下一步 → 加微 → 建档 → 到店前确认」六步流程，配话术库与来源标注，用登记表每天核对未跟进清单。 首响时长、私信 → 加微率、漏跟率">
+      </div></a>
+<a href="wiki-12-dm-sop.html" class="wiki-card" data-cat="评论私信" data-search="私信量上来后客服接不过来，怎么搭一套不漏单的 SOP？ 固定「首响 → 需求分类 → 给下一步 → 加微 → 建档 → 到店前确认」六步流程，配话术库与来源标注，用登记表每天核对未跟进清单。 首响时长、私信 → 加微率、漏跟率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-12-dm-sop-cover.png" alt="私信量上来后客服接不过来，怎么搭一套不漏单的 SOP？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">12</span><span class="wiki-card-tag">评论私信</span></div>
         <h3>私信量上来后客服接不过来，怎么搭一套不漏单的 SOP？</h3>
         <p>固定「首响 → 需求分类 → 给下一步 → 加微 → 建档 → 到店前确认」六步流程，配话术库与来源标注，用登记表每天核对未跟进清单。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：首响时长、私信 → 加微率、漏跟率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
+      </div></a>
 </div></div>
 <div class="group-block"><div class="group-head"><h2>到店转化</h2><span class="group-tag">3 篇</span><span>打消犹豫、低门槛首次动作与老客口碑沉淀</span></div><div class="wiki-index-list">
-<a href="wiki-13-wechat-no-show.html" class="wiki-card" data-cat="到店转化" data-search="加了微信却不来店，客户到底在犹豫什么？ 客户卡住的往往不是时间，而是「怕被坑、怕疼、怕花冤枉钱」；先问出属于价格、信任还是决策犹豫，再用确定性而非优惠去补。 加微 → 到店转化率、到店前流失原因分布">
+<a href="wiki-13-wechat-no-show.html" class="wiki-card" data-cat="到店转化" data-search="加了微信却不来店，客户到底在犹豫什么？ 客户卡住的往往不是时间，而是「怕被坑、怕疼、怕花冤枉钱」；先问出属于价格、信任还是决策犹豫，再用确定性而非优惠去补。 加微 → 到店转化率、到店前流失原因分布"><img class="wiki-card-cover" src="covers/hongfeng-wiki-13-wechat-no-show-cover.png" alt="加了微信却不来店，客户到底在犹豫什么？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">13</span><span class="wiki-card-tag">到店转化</span></div>
         <h3>加了微信却不来店，客户到底在犹豫什么？</h3>
         <p>客户卡住的往往不是时间，而是「怕被坑、怕疼、怕花冤枉钱」；先问出属于价格、信任还是决策犹豫，再用确定性而非优惠去补。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：加微 → 到店转化率、到店前流失原因分布</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-<a href="wiki-14-referral.html" class="wiki-card" data-cat="到店转化" data-search="到店成交后，怎么把客户变成持续转介绍的内容资产？ 成交不是终点：术后 24 小时与第 7 天先做关怀、在满意度最高时邀请授权分享，再把授权内容回流到矩阵，形成口碑循环。 老客转介绍占比、授权内容产出数、复诊率">
+      </div></a>
+<a href="wiki-14-referral.html" class="wiki-card" data-cat="到店转化" data-search="到店成交后，怎么把客户变成持续转介绍的内容资产？ 成交不是终点：术后 24 小时与第 7 天先做关怀、在满意度最高时邀请授权分享，再把授权内容回流到矩阵，形成口碑循环。 老客转介绍占比、授权内容产出数、复诊率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-14-referral-cover.png" alt="到店成交后，怎么把客户变成持续转介绍的内容资产？封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">14</span><span class="wiki-card-tag">到店转化</span></div>
         <h3>到店成交后，怎么把客户变成持续转介绍的内容资产？</h3>
         <p>成交不是终点：术后 24 小时与第 7 天先做关怀、在满意度最高时邀请授权分享，再把授权内容回流到矩阵，形成口碑循环。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：老客转介绍占比、授权内容产出数、复诊率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
-<a href="wiki-21-arrival-attribution.html" class="wiki-card" data-cat="到店转化" data-search="患者到店却说不出从哪来？用双字段登记表做内容归因 一句话结论：到店登记至少问两项——「从哪个区域来」和「看过哪条内容或哪个账号」；区域看人群覆盖，内容看到店效率，两项一起才能指导下一轮投放和排产。 核心指标：来源登记完整率、各区域到店占比、各选题到店转化率、高转化内容复用率">
+      </div></a>
+<a href="wiki-21-arrival-attribution.html" class="wiki-card" data-cat="到店转化" data-search="患者到店却说不出从哪来？用双字段登记表做内容归因 一句话结论：到店登记至少问两项——「从哪个区域来」和「看过哪条内容或哪个账号」；区域看人群覆盖，内容看到店效率，两项一起才能指导下一轮投放和排产。 核心指标：来源登记完整率、各区域到店占比、各选题到店转化率、高转化内容复用率"><img class="wiki-card-cover" src="covers/hongfeng-wiki-21-arrival-attribution-cover.png" alt="患者到店却说不出从哪来？用双字段登记表做内容归因封面图" width="960" height="408" loading="lazy" decoding="async"><div class="wiki-card-body">
         <div class="wiki-card-head"><span class="wiki-card-no">21</span><span class="wiki-card-tag">到店转化</span></div>
         <h3>患者到店却说不出从哪来？用双字段登记表做内容归因</h3>
         <p>到店登记至少问两项——「从哪个区域来」和「看过哪条内容或哪个账号」；区域看人群覆盖，内容看到店效率，两项一起才能指导下一轮投放和排产。</p>
         <div class="wiki-card-foot"><span class="wiki-card-metric">看：来源登记完整率、各区域到店占比、各选题到店转化率、高转化内容复用率</span><span class="wiki-card-more">阅读全文 →</span></div>
-      </a>
+      </div></a>
 </div></div></div></section>
 <footer class="site-footer">
   <div class="container footer-grid">
