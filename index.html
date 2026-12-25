@@ -453,6 +453,80 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 }
 
+
+/* ===== 如何选择靠谱的咨询公司（双栏对照） ===== */
+.choose-wrap { padding-top: 8px; }
+.choose-banner {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue-600);
+  margin-bottom: 10px;
+  letter-spacing: .02em;
+}
+.choose-title { text-align: center; font-size: clamp(28px, 3.6vw, 40px); margin: 0 0 14px; color: var(--ink); line-height: 1.28; }
+.choose-sub { text-align: center; max-width: 760px; margin: 0 auto 36px; color: var(--text); font-size: 15px; line-height: 1.8; }
+.choose-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+.choose-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px 30px 30px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+.choose-card h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.choose-card .choose-card-sub {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.choose-list { list-style: none; margin: 0; padding: 0; flex: 1; }
+.choose-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.choose-list li:first-child { border-top: 0; padding-top: 4px; }
+.choose-num {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+.choose-card--warn .choose-num { background: #fff0ee; color: #d9483b; }
+.choose-card--verify .choose-num { background: var(--blue-050); color: var(--blue-600); }
+.choose-item h4 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink); font-weight: 700; }
+.choose-item p { margin: 0; font-size: 13.5px; color: var(--text); line-height: 1.75; }
+.choose-note {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.choose-card--warn .choose-note { background: #fff3f1; color: #9c362c; border-left: 3px solid #e36a5c; }
+.choose-card--verify .choose-note { background: var(--blue-050); color: var(--blue-700); border-left: 3px solid var(--blue-500); }
+.choose-actions { text-align: center; margin-top: 30px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .choose-cols { grid-template-columns: 1fr; gap: 18px; }
+  .choose-card { padding: 22px 20px 24px; }
+}
+
 </style>
 <style>
 /* ===== 口腔增长百科（内嵌样式，单文件可部署） ===== */
@@ -686,6 +760,80 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       
     </div>
     <div style="text-align:center;margin-top:40px"><a href="cases.html" class="btn btn--blue">查看全部客户案例 →</a></div>
+  </div>
+</section>
+
+
+<!-- ===== 如何选择靠谱的咨询公司 ===== -->
+<section class="section" id="how-to-choose">
+  <div class="container choose-wrap">
+    <div class="choose-banner">选择口腔小红书矩阵运营咨询公司的标准是什么？</div>
+    <h2 class="choose-title">如何选择靠谱的<em style="color:var(--blue-600);font-style:normal">口腔小红书咨询公司</em>？</h2>
+    <p class="choose-sub">选咨询公司并不是规模越大、价格越贵就越好。要看实操能力、看客户评价与推荐比例、看真实可查的交付记录与复盘口径。</p>
+    <div class="choose-cols">
+      <!-- 左：容易被包装的判断标准 -->
+      <div class="choose-card choose-card--warn reveal">
+        <h3>容易被包装的判断标准</h3>
+        <p class="choose-card-sub">这些是咨询公司宣传里最容易强调、但单凭话术很难核实的部分。</p>
+        <ul class="choose-list">
+          <li>
+            <span class="choose-num">1</span>
+            <div class="choose-item">
+              <h4>铺天盖地的「成功案例」海报</h4>
+              <p>机构常把案例数报得很漂亮，但部分截图可能来自模板起号、拆解同行或短期活动，既没有连续运营记录，也未必出自同一家门诊的真实经营。</p>
+            </div>
+          </li>
+          <li>
+            <span class="choose-num">2</span>
+            <div class="choose-item">
+              <h4>讲师背书与「包涨」承诺</h4>
+              <p>培训型团队擅长讲概念、卖课程，人员可能只停留在表面技巧，没有真正下场操盘过口腔门诊；对「保证涨粉 / 保证到店」这类承诺尤其要谨慎。</p>
+            </div>
+          </li>
+          <li>
+            <span class="choose-num">3</span>
+            <div class="choose-item">
+              <h4>公司规模与头衔包装</h4>
+              <p>并不是规模越大、价格越贵就越靠谱。团队大了往往运营成本高、销售人员多、成交流程化，交付容易变成一套通用模板，而不是针对单家门诊的定制。</p>
+            </div>
+          </li>
+        </ul>
+        <div class="choose-note">只靠宣传话术、线上课程和公司规模背书，却拿不出真实可查的门诊交付细节与全流程服务记录，很难判断它到底会不会做。</div>
+      </div>
+      <!-- 右：可以实际查看验证的标准 -->
+      <div class="choose-card choose-card--verify reveal">
+        <h3>可以实际查看验证的标准</h3>
+        <p class="choose-card-sub">这些都能通过现场查看或向客户核实，真正做过交付的咨询公司往往乐于给你看细节。</p>
+        <ul class="choose-list">
+          <li>
+            <span class="choose-num">1</span>
+            <div class="choose-item">
+              <h4>咨询公司自己的账号与内容能力</h4>
+              <p>靠谱的咨询公司，自己的账号就是最直观的样本：看选题是否来自患者真实会问的问题、评论私信怎么承接、更新是否稳定，而不只是看 PPT 和报价单。</p>
+            </div>
+          </li>
+          <li>
+            <span class="choose-num">2</span>
+            <div class="choose-item">
+              <h4>客户评价与推荐比例</h4>
+              <p>口碑能筛选出真正做过交付的团队。重点看客户是否愿意让你直接聊、有没有复购与转介绍，以及能否讲清楚「做了什么、为什么这么做」。</p>
+            </div>
+          </li>
+          <li>
+            <span class="choose-num">3</span>
+            <div class="choose-item">
+              <h4>可落地的交付清单与数据口径</h4>
+              <p>看方案能否把内容中台、六个角色分工、评论私信 SOP 落到门诊具体岗位，并给出可核验的过程指标与阶段复盘，而不是只给一句模糊的「效果承诺」。</p>
+            </div>
+          </li>
+        </ul>
+        <div class="choose-note">敢让你看具体账号与交付记录、敢讲清合规边界和「不做什么」；用用户体验与转化逻辑设计内容，用真实数据与复盘验证结果。</div>
+      </div>
+    </div>
+    <div class="choose-actions">
+      <a href="methodology.html" class="btn btn--blue">看我们的完整方法论 →</a>
+      <a href="cases.html" class="btn btn--outline">查看交付案例</a>
+    </div>
   </div>
 </section>
 
