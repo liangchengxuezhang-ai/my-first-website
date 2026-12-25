@@ -868,6 +868,66 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   .geo-def { font-size:14px; padding:12px 14px; }
 }
 </style>
+<style>
+/* ===== 增长百科 · 宽屏三栏（左专题导航 + 中词条 + 右名片） ===== */
+:root { --container: 1480px; }
+.wiki-layout {
+  width: min(var(--container), calc(100% - 48px));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 272px;
+  gap: 22px;
+  align-items: start;
+}
+.wiki-side-left, .wiki-side-right { position: sticky; top: 92px; }
+.wiki-side-nav { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+.wiki-side-nav > h3 { margin: 0; padding: 12px 14px; background: var(--blue-600); color: #fff; font: 700 14px var(--font-sans); }
+.wiki-side-nav .wsn-group { padding: 12px 12px 6px; }
+.wiki-side-nav .wsn-label { font: 700 11px var(--font-sans); color: var(--muted); letter-spacing: .06em; margin-bottom: 8px; }
+.wiki-side-nav a, .wiki-side-nav button {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  padding: 9px 10px; margin-bottom: 4px; background: transparent; border: 0;
+  border-left: 3px solid transparent; border-radius: 0 6px 6px 0;
+  font: 600 13px var(--font-sans); color: var(--ink); text-align: left; cursor: pointer;
+  transition: var(--transition);
+}
+.wiki-side-nav a:hover, .wiki-side-nav button:hover, .wiki-side-nav button.is-active {
+  background: var(--blue-050); color: var(--blue-600); border-left-color: var(--gold);
+}
+.wiki-side-nav .wsn-count { font-size: 11px; color: var(--gold-dark); font-weight: 800; }
+.wiki-side-nav .wsn-divider { height: 1px; background: var(--line); margin: 6px 12px; }
+.wiki-side-nav .wsn-foot { padding: 10px 14px; font-size: 12px; line-height: 1.6; color: var(--muted); background: var(--bg-soft); border-top: 1px solid var(--line); }
+.wiki-side-nav .wsn-foot a { color: var(--blue-600); font-weight: 700; }
+.side-card { background: linear-gradient(160deg, var(--blue-700), #0a2f78); border-radius: 10px; padding: 18px 16px 16px; color: #fff; box-shadow: var(--shadow-md); overflow: hidden; }
+.side-head { display: flex; align-items: center; gap: 11px; }
+.side-avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: 50% 26%; border: 2px solid var(--gold); background: #fff; flex: none; }
+.side-name { font-size: 17px; font-weight: 800; line-height: 1.3; color: #fff; }
+.side-role { font-size: 12px; color: #cfe0ff; margin-top: 3px; }
+.side-intro { margin: 14px 0 0; font-size: 12.5px; line-height: 1.75; color: #e6efff; }
+.side-list { margin: 12px 0 0; display: grid; gap: 8px; }
+.side-list li { display: grid; grid-template-columns: 16px 1fr; gap: 7px; font-size: 12px; line-height: 1.6; color: #fff; }
+.side-list li::before { content: "\2713"; color: var(--gold-light); font-weight: 900; }
+.side-qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.side-qr { background: #fff; border-radius: 6px; padding: 7px 6px 8px; text-align: center; color: var(--ink); }
+.side-qr img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.qr-label { margin-top: 5px; font-size: 10.5px; line-height: 1.35; }
+.qr-label b { display: block; color: var(--blue-700); font-size: 11px; }
+.qr-label span { color: var(--muted); }
+.side-cta { display: block; margin-top: 12px; text-align: center; background: var(--gold); color: #2a1c00; font-weight: 800; font-size: 13px; padding: 10px; border-radius: 6px; transition: var(--transition); }
+.side-cta:hover { background: var(--gold-light); }
+.side-note { margin-top: 9px; font-size: 11px; color: #cfe0ff; text-align: center; line-height: 1.5; }
+@media (max-width: 1280px) {
+  .wiki-layout { grid-template-columns: 180px minmax(0, 1fr) 250px; gap: 16px; }
+}
+@media (max-width: 1024px) {
+  .wiki-layout { display: flex; flex-direction: column; width: min(760px, calc(100% - 36px)); }
+  .wiki-side-left, .wiki-side-right { position: static; width: 100%; }
+  .wiki-side-left { order: 1; }
+  .wiki-main { order: 2; }
+  .wiki-side-right { order: 3; }
+  .side-card { max-width: 420px; margin: 34px auto 0; }
+}
+</style>
 </head>
 <body>
 <!-- ===== 顶部信息条 ===== -->
@@ -954,7 +1014,33 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 </section>
 
 <section class="section" id="allArticles">
-  <div class="container">
+<div class="wiki-layout">
+
+<aside class="wiki-side-left" aria-label="专题导航">
+  <div class="wiki-side-nav">
+    <h3>快速导航</h3>
+    <div class="wsn-group">
+      <div class="wsn-label">三个专题</div>
+      <a href="wiki-matrix.html"><span>小红书矩阵</span><span class="wsn-count">15 篇</span></a>
+      <a href="wiki-private.html"><span>私域布局</span><span class="wsn-count">6 篇</span></a>
+      <a href="wiki-qa.html"><span>问题答疑区</span><span class="wsn-count">12 问</span></a>
+    </div>
+    <div class="wsn-divider"></div>
+    <div class="wsn-group">
+      <div class="wsn-label">六大分类 · 点击筛选</div>
+      <button type="button" class="is-active" data-cat="all"><span>全部词条</span><span class="wsn-count">24 篇</span></button>
+      <button type="button" data-cat="曝光流量"><span>曝光流量</span><span class="wsn-count">4</span></button>
+      <button type="button" data-cat="内容生产"><span>内容生产</span><span class="wsn-count">5</span></button>
+      <button type="button" data-cat="账号矩阵"><span>账号矩阵</span><span class="wsn-count">6</span></button>
+      <button type="button" data-cat="评论私信"><span>评论私信</span><span class="wsn-count">3</span></button>
+      <button type="button" data-cat="到店转化"><span>到店转化</span><span class="wsn-count">3</span></button>
+      <button type="button" data-cat="合规红线"><span>合规红线</span><span class="wsn-count">3</span></button>
+    </div>
+    <div class="wsn-foot">一问一页，直接照做。<br><a href="#allArticles">跳到全部词条 ↓</a></div>
+  </div>
+</aside>
+
+  <div class="wiki-main">
     <div class="section-head"><span class="eyebrow">全部词条</span><h2 class="section-title">一个问题，一篇完整解法</h2></div>
     <div class="wiki-index-toolbar">
       <div class="wiki-index-search">
@@ -1120,6 +1206,39 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     <div class="wiki-index-empty" id="wikiIndexEmpty">没有找到匹配的问题，换个关键词试试；也可以直接把问题发给我们，补进百科。</div>
     <div style="text-align:center;margin-top:36px"><a href="contact.html" class="btn btn--blue">没找到答案？把问题发给我们 →</a></div>
   </div>
+
+<aside class="wiki-side-right" aria-label="联系亮程学长">
+  <div class="side-card">
+    <div class="side-head">
+      <img class="side-avatar" src="media/hongfeng-founder-portrait.png" alt="亮程学长个人形象照" width="320" height="320" loading="lazy" decoding="async">
+      <div>
+        <div class="side-name">亮程学长</div>
+        <div class="side-role">宏枫咨询 · 创始人</div>
+      </div>
+    </div>
+    <p class="side-intro">专注口腔医疗机构小红书矩阵运营，把「曝光—私信—到店」拆成可落地的步骤与排产表。</p>
+    <ul class="side-list">
+      <li>小红书矩阵搭建与角色分工</li>
+      <li>内容选题、脚本与素材标准化</li>
+      <li>评论私信承接与到店转化</li>
+      <li>每周数据复盘与排产陪跑</li>
+    </ul>
+    <div class="side-qr-grid">
+      <a class="side-qr" href="media/hongfeng-wechat-official-qr.png" target="_blank" rel="noopener" title="点击放大亮程学长公众号二维码">
+        <img src="media/hongfeng-wechat-official-qr.png" alt="亮程学长微信公众号二维码" width="320" height="320" loading="lazy" decoding="async">
+        <div class="qr-label"><b>亮程学长公众号</b><span>看更多实战拆解</span></div>
+      </a>
+      <a class="side-qr" href="media/hongfeng-wechat-personal-qr.png" target="_blank" rel="noopener" title="点击放大亮程学长个人微信二维码">
+        <img src="media/hongfeng-wechat-personal-qr.png" alt="亮程学长个人微信二维码" width="320" height="320" loading="lazy" decoding="async">
+        <div class="qr-label"><b>扫码加微信</b><span>亮程学长 · 广州</span></div>
+      </a>
+    </div>
+    <a class="side-cta" href="contact.html">预约咨询 →</a>
+    <div class="side-note">点击二维码可放大保存 · 扫码备注「口腔增长」</div>
+  </div>
+</aside>
+
+</div>
 </section>
 
 <section class="section section--soft">
@@ -1358,5 +1477,28 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   });
 })();
 </script>
+
+<script>
+(function () {
+  var side = [].slice.call(document.querySelectorAll('.wiki-side-nav button[data-cat]'));
+  var top = [].slice.call(document.querySelectorAll('.wiki-index-filter'));
+  function sync(cat) {
+    side.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-cat') === cat); });
+    top.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-cat') === cat); });
+  }
+  side.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cat = b.getAttribute('data-cat');
+      var t = top.filter(function (x) { return x.getAttribute('data-cat') === cat; })[0];
+      if (t) t.click();
+      sync(cat);
+    });
+  });
+  top.forEach(function (b) {
+    b.addEventListener('click', function () { sync(b.getAttribute('data-cat')); });
+  });
+})();
+</script>
+
 </body>
 </html>
